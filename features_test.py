@@ -1,0 +1,62 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from PIL import Image
+with sync_playwright() as runner:
+ b=runner.chromium.launch(channel='chrome',headless=False,args=['--headless=new'])
+ p=b.new_page(viewport={'width':1440,'height':960})
+ p.set_default_timeout(3500)
+ errors=[]
+ def err(x):
+  print(x)
+  errors.append(str(x))
+ p.on("pageerror",err)
+ def snap(name):
+  p.screenshot(path=name+'.png',full_page=True)
+  im=Image.open(name+'.png')
+  im.thumbnail((850,650))
+  im.save(name+'-small.png')
+ p.goto(Path("PackMind.html").resolve().as_uri())
+ p.click('#run')
+ p.wait_for_timeout(1100)
+ p.click('button[onclick="pauseRound()"]')
+ snap('race')
+ p.click('button[onclick="finishRound()"]')
+ snap('network')
+ p.click('#tabs button:nth-child(2)')
+ before=p.evaluate('result.groups[0].share')
+ p.click('#copies')
+ snap('rewards')
+ assert p.evaluate('result.groups[0].names.length===3')
+ assert p.evaluate('result.groups[0].share')==before
+ p.click('#tabs button:first-child')
+ p.click('#inspect')
+ assert '3,000' in p.inner_text('.alert')
+ p.click('.rank')
+ p.click('#play')
+ p.wait_for_timeout(600)
+ p.click('#play')
+ print(p.inner_text('#progress'))
+ p.locator('#timeline').press('End')
+ assert p.inner_text('#progress')=='41/41'
+ p.select_option('#item',label='D1')
+ snap('item')
+ assert 'D1' in p.inner_text('#info')
+ p.select_option('#item',value='')
+ p.locator('.rank').first.click()
+ p.locator('#scene').click()
+ print(p.inner_text('#info'))
+ assert p.is_visible('#info')
+ p.click('#lang')
+ p.click('#tabs button:nth-child(2)')
+ p.click('#copies')
+ p.click('#tabs button:first-child')
+ p.select_option('#scenario',index=2)
+ p.click('#tabs button:nth-child(2)')
+ p.click('#copies')
+ assert p.evaluate('result.rows.every(r=>r.share===0)')
+ p.set_viewport_size({'width':390,'height':844})
+ for i in [1,2,3]:
+  p.click('#tabs button:nth-child(%s)'%i)
+  print('width',p.evaluate('document.documentElement.scrollWidth'))
+ assert not errors
+ b.close()

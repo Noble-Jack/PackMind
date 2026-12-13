@@ -1,0 +1,1562 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PackMind · Proof of Savings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1015;color:#edf4f7;font:14px Arial,"Microsoft Yahei",sans-serif;--g:#baff68;--m:#96a9b7;--b:#27333d}
+main,header{max-width:1520px;margin:auto;padding:0 4%}header,.flex,nav,.line{display:flex;align-items:center;gap:12px}header{height:78px;border-bottom:1px solid var(--b)}b{font-size:23px;letter-spacing:-1px}em{color:var(--g);font-style:normal}small,.tag,summary{color:var(--m);font-size:12px}button,select{cursor:pointer;font:inherit;background:#17222c;border:1px solid var(--b);padding:9px 12px;color:inherit;border-radius:8px}button:hover,button.on{border-color:var(--g);color:var(--g)}.push{margin-left:auto}.tag{letter-spacing:1.6px;font:12px Consolas,monospace;color:var(--g)}h1{font-size:clamp(25px,3vw,42px);letter-spacing:-1px;margin:7px 0}nav{margin:28px 0 20px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:240px 1fr 300px;gap:14px}.panel,details{border:1px solid var(--b);border-radius:15px;padding:19px;background:#101921;min-width:0}h3{margin:0 0 21px;font-size:16px}.line{border-bottom:1px solid var(--b);padding:15px 0;gap:8px}.dot{height:11px;width:11px;border-radius:3px;display:inline-block}.line strong{font:16px Consolas}.go{background:var(--g);color:#101813;font-weight:bold;width:100%;padding:14px;margin-top:22px}.go:hover{color:black;background:white}.view{position:relative;overflow:hidden;background:radial-gradient(ellipse,#263846,transparent 70%),radial-gradient(#30404d 1px,transparent 1px) 0 0/19px 19px #101921;display:flex;flex-direction:column}canvas{width:100%;height:405px;touch-action:none;cursor:grab;flex:1;min-height:330px}.view .flex{flex-wrap:wrap}.rank{width:100%;margin:0 0 8px;text-align:left;padding:13px}.bar{margin-top:10px;height:3px;background:#2e3e4b}.bar div{background:var(--g);height:100%}.red{color:#ff9184}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:14px 0}.num{font: bold 31px Consolas;margin-top:9px}p,details{line-height:1.8;color:#afc1ce}details{margin-bottom:24px}summary{cursor:pointer;font-size:14px;color:white}select{max-width:100%}svg{width:32px}.mini{font-size:12px;padding:6px 9px}input{width:45px;background:#0a1015;color:white;border:1px solid #384756;border-radius:5px;padding:5px}button:disabled{opacity:.5}
+@media(max-width:1100px){.grid{grid-template-columns:210px 1fr}.last{grid-column:1/-1}.rank{width:48%;margin-right:1%}}
+@media(max-width:700px){.grid{display:flex;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.view{order:-1}header small,.hide{display:none}.rank{width:100%}canvas{height:340px}.num{font-size:25px}}
+</style><style>body{--g:#1357cf;--m:#52647d;--b:#d4dfea;--bg:#eff4fb;--soft:#e8f1ff;--ink:#152d49;--paper:white;background:var(--bg);color:var(--ink)}
+body[data-mode="1"]{--g:#007363;--m:#41685f;--b:#c8ddd5;--bg:#edf6f1;--soft:#d6f6e9;--ink:#123f35;--paper:#fcfffd}
+body[data-mode="2"]{--g:#9a4519;--m:#725f4c;--b:#e3d8c6;--bg:#f6f1e7;--soft:#ffead3;--ink:#3c3025;--paper:#fffdf8}
+body[data-mode="2"] h1{font-family:Georgia,SimSun,serif}
+header{height:64px;flex-wrap:wrap}svg{stroke:var(--g)}nav{margin:17px 0}h1{font-size:30px}
+.panel,details{background:var(--paper);box-shadow:0 5px 18px #17385a06}
+button,select,input{background:var(--paper);color:var(--ink);border-color:var(--b)}
+button.on,.rank:hover{background:var(--soft)}.go,.go:hover{color:white;background:var(--g)}.go:hover{filter:brightness(.91)}
+.view{background:radial-gradient(var(--b) .85px,transparent 1px) 0 0/17px 17px,linear-gradient(var(--paper),var(--soft))}
+p,details,summary{color:var(--m)}.bar{background:var(--b)}.red{color:#bd1837}.num{font-size:25px}
+.theme{display:flex;margin-left:12px;gap:5px}.theme button{font-size:12px;padding:7px 9px}
+.theme i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+canvas{height:310px;min-height:220px}.rank{padding:10px}.line{padding:12px 0}
+#rule{width:100%;margin-bottom:9px}.last h3{margin-bottom:10px}.hint{font-size:12px;color:var(--m);margin-bottom:12px;line-height:1.5}
+.alert{background:#fff0f1;color:#a20b2c;border:1px solid #ffb2bc;border-radius:9px;padding:10px;margin:7px 0;font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.alert strong{font-size:16px}.alert button{color:#a20b2c}
+#inspect{background:#fff0f1;color:#aa1635;border-color:#ffc9d1}
+@media(max-width:850px){header{height:auto;padding-block:12px}.theme{order:5;margin:0;width:100%}.grid{grid-template-columns:1fr}.rank{width:100%}.view{order:-1}.num{font-size:19px}}
+
+.layouts{display:flex;padding:3px;background:var(--paper);border:1px solid var(--b);border-radius:11px;gap:3px}
+.layouts button{border:none;padding:8px 12px;font-weight:600;font-size:13px}
+#spread{width:90px;flex:1;max-width:180px;accent-color:var(--g);cursor:pointer;padding:0}
+#amount{min-width:32px;font-variant-numeric:tabular-nums}
+.caption{margin-top:10px}
+canvas{min-width:0;flex:1 1 300px;max-height:60vh}
+.view .flex{gap:8px}
+body:not([data-layout="0"]) .grid>.panel:first-child{display:none}
+body:not([data-layout="0"]) main{display:flex;flex-direction:column}
+body:not([data-layout="0"]) .metrics{order:-1;margin:0 0 12px}
+body:not([data-layout="0"]) nav{order:-2}
+body:not([data-layout="0"]) .grid{margin-bottom:14px}
+body:not([data-layout="0"]) .metrics .panel{padding:12px 18px}
+body[data-layout="1"] .metrics .panel:nth-child(3){background:var(--g)}
+body[data-layout="1"] .metrics .panel:nth-child(3) *{color:white!important}
+body[data-layout="1"] .num{font-size:clamp(20px,2.2vw,34px)}
+body[data-layout="1"] canvas{height:45vh;flex-basis:42vh}
+body[data-layout="1"] .grid{grid-template-columns:minmax(0,1fr) 310px}
+body[data-layout="2"] .grid{grid-template-columns:1fr 1fr 278px}
+body[data-layout="2"] .reference{padding-bottom:45px}
+body[data-layout="2"] .view{padding-inline:14px}
+@media(max-width:1160px){
+ body[data-layout="2"] .grid{grid-template-columns:1fr 1fr}
+ body[data-layout="2"] .last{grid-column:1/-1}
+}
+@media(max-width:850px){
+ body[data-layout="1"] .grid,body[data-layout="2"] .grid{display:flex;flex-direction:column}
+ .layouts{order:4}
+ .grid .panel.view{min-height:390px}
+ body[data-layout="2"] .reference{padding-bottom:15px}
+}
+@media(max-width:500px){
+ .view{padding:10px}.view .flex{gap:5px;font-size:12px}
+ #spread{min-width:45px;width:50px}
+ body:not([data-layout="0"]) .metrics .panel{padding:10px}
+ body:not([data-layout="0"]) .num{font-size:17px}
+ nav select.push{margin-left:0}
+}
+
+[hidden]{display:none!important}
+#desk{display:block}
+#tabs,.toolrow,.bid,.events>div{display:flex;align-items:center;gap:8px}
+#tabs{margin-left:14px}
+#tabs button{border:0;font-weight:600;background:transparent}
+#tabs button.on{background:var(--soft)}
+button.primary{color:white;background:var(--g);border-color:var(--g)}
+button.primary:hover{filter:brightness(.92)}
+button:disabled{cursor:default}
+.toolrow{flex-wrap:wrap;margin-top:9px}
+.toolrow select{font-size:12px;padding:5px}
+.toolrow button{white-space:nowrap}
+.toolrow input{flex:1;min-width:48px;padding:0;accent-color:var(--g)}
+#progress{font:12px Consolas}
+#info{position:absolute;left:16px;top:54px;line-height:1.8;padding:8px 13px;border-radius:9px;color:white;background:#102945ea;font-size:12px;pointer-events:none;box-shadow:0 4px 16px #132a4622}
+#desk h3{margin:0}
+.columns{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(340px,1fr);gap:18px;margin-bottom:28px}
+.columns .panel{padding:24px}
+.mapscroll{margin:20px 0 30px;overflow:auto;background:radial-gradient(var(--b) .85px,transparent 1px) 0 0/16px 16px,var(--bg);border:1px solid var(--b);border-radius:13px;padding:14px}
+.map,.curve{width:100%;display:block}
+.map{min-width:640px}
+.node rect{stroke:var(--b);fill:var(--paper);stroke-width:1.5}
+.node text{stroke:none;font-size:14px;fill:var(--ink);text-anchor:middle;font-weight:700}
+.node text.secondary{font-size:12px;fill:var(--m);font-weight:400}
+.passed rect{fill:#e1faef;stroke:#69c3a4}
+.failed rect{fill:#ffe9e9;stroke:#ea6671}
+.current rect{fill:var(--g);stroke:var(--g)}
+.current text,.current text.secondary{fill:white}
+.links{stroke:var(--m);stroke-width:1.5;fill:none}
+.links .pulse{stroke:var(--g);stroke-width:3;stroke-dasharray:7 5;animation:travel .65s linear infinite}
+@keyframes travel{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.links .pulse{animation:none}}
+.curve{margin:15px 0;border-bottom:1px solid var(--b);background:linear-gradient(transparent,var(--soft));fill:var(--paper)}
+.bid{padding:11px 0;border-bottom:1px solid var(--b);font-variant-numeric:tabular-nums}
+.bid em{font:13px Consolas;margin-right:9px}
+.loghead{margin:26px 0 12px}
+.events{max-height:300px;overflow:auto}
+.events>div{padding:9px 4px;flex-wrap:wrap;font-size:13px}
+.events>div:first-child{background:var(--soft);border-radius:5px}
+.events small{font:12px Consolas}
+.award{padding:18px 15px;margin:6px 0;display:grid;grid-template-columns:1fr 1.4fr 2fr 66px;gap:10px;text-align:left;width:100%;align-items:center}
+.award .bar{margin:0;height:8px;border-radius:8px;overflow:hidden}
+.award strong{text-align:right}
+.big{font-size:44px;font-weight:bold;color:var(--g);margin:28px 0 12px}
+.proof{padding:16px;border-radius:12px;background:var(--soft)}
+.proof p{margin-bottom:0}
+body[data-layout="2"] .reference{padding-bottom:128px}
+@media(max-width:1100px){
+ header{height:auto;padding-block:12px}
+ #tabs{order:6;flex-basis:100%;margin:0}
+ .columns{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+ #tabs button{padding:8px;font-size:13px}
+ .columns .panel{padding:14px}
+ .award{grid-template-columns:1fr 1.5fr 60px;padding:13px 8px}
+ .award .bar{grid-column:1/-1;grid-row:2}
+ .mapscroll{padding:0}
+ body[data-layout="2"] .reference{padding-bottom:12px}
+ #desk nav{gap:8px}
+ #desk nav .push{margin:0}
+}
+
+/* Laboratory views */
+#tabs{gap:2px;margin-left:6px;flex-wrap:wrap}#tabs button{padding:8px 9px}
+@media(max-width:1280px){header{height:auto;padding-block:10px;flex-wrap:wrap}#tabs{order:6;flex-basis:100%;margin:0}}
+@media(min-width:1101px){.grid{grid-template-columns:220px minmax(0,1fr) 274px}}
+#app nav{gap:9px}#app nav button{font-size:13px}h1{font-size:27px}
+.controls,.status{flex-wrap:wrap}
+.cad{gap:4px;border-bottom:1px solid var(--b);padding-bottom:9px}
+.cad input{width:62px;padding:0;accent-color:var(--g)}
+.cad .mini{padding:5px 7px;font-size:12px}
+#info{top:105px}
+.view:fullscreen,.view.large{position:fixed;inset:0;z-index:50;border-radius:0;background-color:var(--paper)}
+.view:fullscreen canvas,.view.large canvas{max-height:none}
+.node[role=button]{cursor:pointer}
+.node[role=button]:hover rect{stroke-width:3;stroke:var(--g)}
+.status,#nodeDetail .proof{margin-bottom:14px}
+.status{margin-top:-14px}
+dialog{color:var(--ink);background:var(--paper);width:min(640px,96vw);padding:25px;border:1px solid var(--b);border-radius:18px}
+dialog::backdrop{background:#0b25455e;backdrop-filter:blur(3px)}
+.settings,.checks{display:grid;gap:15px;grid-template-columns:1fr 1fr;margin:20px 0}
+.settings input,.settings select{display:block;width:100%;padding:10px;margin-top:6px;font-size:15px}
+.settings input:invalid{border-color:#c30d45}
+.checks input{width:auto;accent-color:var(--g)}
+table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:10px 5px;border-bottom:1px solid var(--b);white-space:nowrap}
+th{font-weight:500;color:var(--m);font-size:13px}
+.review{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--b);padding:24px 0}
+.series{width:100%;display:block;margin:24px 0}
+.emptylab{background:var(--bg);padding:60px 22px;text-align:center;margin-top:24px;border-radius:12px}
+.scroll{overflow:auto}
+.big.red{color:#b9293f}
+@media(max-width:620px){.settings,.checks{grid-template-columns:1fr}.flex{flex-wrap:wrap}.controls{margin:0}#tabs button{font-size:12px}#desk .push{max-width:100%}#app .layouts button{font-size:12px}dialog{padding:14px}}
+.inspectNode{cursor:pointer}
+.inspectNode:hover rect{stroke:var(--g);stroke-width:3}
+.cad input[type=range]{flex:0 1 64px}
+.node:focus-visible{outline:2px solid var(--g)}
+@media(min-width:1281px) and (max-width:1400px){header{padding-inline:2%;gap:7px}#tabs button{padding-inline:7px}}
+
+.dboard{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:18px;padding-bottom:32px;font-variant-numeric:tabular-nums}
+.dashMain,.dboard .panel,.charts>*{min-width:0}
+.switchline{margin:0 0 12px;min-height:30px;flex-wrap:wrap}
+.kpis,.charts{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.charts{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.dboard .big{font-size:clamp(20px,2.3vw,34px);margin:12px 0 6px;overflow-wrap:anywhere}
+.dboard .kpi:not(.lead) .big{color:var(--ink)}
+.dboard .lead{background:linear-gradient(140deg,var(--soft),var(--paper));border-color:var(--g)}
+.dboard .inputs{align-self:start}
+#funds label{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:15px 0}
+#funds input{width:44%;min-width:85px;padding:9px;text-align:right}
+.pilot{border-top:1px solid var(--b);margin-top:18px;padding-top:18px}
+.dboard p{font-size:13px;line-height:1.6}
+.costrow{margin:15px 0;font-size:13px}
+.rail{height:9px;background:var(--bg);margin-top:6px;border-radius:10px}
+.rail i{display:block;height:100%;border-radius:10px;transition:width .22s}
+.donutFlex{display:flex;align-items:center;gap:6%;margin-top:24px;flex-wrap:wrap}
+.donut{width:41%;max-width:160px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.donut strong{display:grid;place-items:center;background:var(--paper);width:73%;aspect-ratio:1;border-radius:50%;font-size:clamp(12px,1.2vw,17px);overflow-wrap:anywhere;text-align:center}
+.legend{flex:1;min-width:125px;font-size:13px}
+.legend .flex{margin:14px 0;gap:6px}
+.plot{width:100%;font:12px Arial;fill:var(--m)}
+.dboard .bid{font-size:13px;padding:13px 0;flex-wrap:wrap}
+.dboard .bid:last-of-type{margin-bottom:14px}
+.charts .wide{grid-column:1/-1}
+.hist{display:flex;gap:4px;align-items:end;margin-top:22px;text-align:center}
+.hist div{flex:1;min-width:0}
+.hist i{display:block;border-radius:6px 6px 0 0;max-width:68px;width:80%;margin:4px auto}
+.hist small{font-size:clamp(9px,1vw,12px)}
+#proofBlock{font:13px Consolas;color:var(--g)}
+@media(max-width:1100px){.dboard{grid-template-columns:1fr}.donut{width:38%}#funds{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}}
+@media(max-width:740px){.charts,.kpis,#funds{grid-template-columns:1fr}.kpi{padding:12px}.kpi .big{margin:4px 0}.switchline select{margin:0}.dboard .inputs{order:-1}.dboard .inputs .hint{margin-bottom:5px}#funds label{margin:4px 0}.dboard .panel{padding:14px}.donutFlex{margin-top:12px}}
+
+.benchCards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.benchLayout{display:grid;grid-template-columns:minmax(0,2fr) minmax(325px,1fr);gap:16px;margin-bottom:16px}
+.benchLayout .panel{padding:19px}
+.benchLayout .key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.benchLayout .key span:first-child,.caseCell.pass{color:#00755c}
+.benchLayout .key span:nth-child(2),.caseCell.partial{color:#945212}
+.benchLayout .key span:last-child,.caseCell.fail{color:#ae1f39}
+.caseCell.pass{background:#e3f6ed}
+.caseCell.partial{background:#fff2dc}
+.caseCell.fail{background:#ffebee}
+.caseCell{padding:5px 9px;width:96%;border:1px solid transparent;font:600 13px Consolas}
+.caseCell:hover,.caseCell.on{outline:2px solid var(--g);outline-offset:-2px}
+.btable td,.btable th{text-align:center;padding:4px 5px;font-size:13px}
+.btable th{padding-bottom:10px}
+.btable tfoot td{padding-top:14px;font-weight:700;border:0}
+.benchLayout .hint{margin-top:16px}
+.benchLayout .digest{overflow-wrap:anywhere;font:12px Consolas}
+#caseCanvas{width:100%;height:254px;background:var(--bg);border-radius:10px;margin-bottom:10px}
+#caseInfo .bid{padding:9px 0}
+#desk details a{color:var(--g)}
+@media(max-width:1060px){.benchLayout{grid-template-columns:1fr}.benchCards{grid-template-columns:1fr 1fr}}
+@media(max-width:540px){.benchCards .panel{padding:10px}.benchCards .num{font-size:20px}.benchLayout .panel{padding:10px}.benchLayout .key{gap:6px}.benchLayout .scroll{max-width:100%}}
+</style>
+<header><svg viewBox="0 0 36 36" fill="none" stroke="#baff68" stroke-width="3"><path d="M18 2 33 10 33 26 18 34 3 26 3 10Z M3 10 18 18 33 10M18 18V34 M11 6 26 14"/></svg><b>Pack<em>Mind</em></b><div id="tabs"></div><div class="theme" id="themes"></div><span class="push tag" id="sim"></span><button id="lang">EN</button></header>
+<main id="app"></main><main id="desk" hidden></main>
+<script>'use strict'
+const Market=(()=>{
+ // inner dimensions (cm), payload (g), carton cost (CNY)
+ const sizes={XS:[20,15,10,2000,1],S:[25,20,15,5000,2],M:[40,30,25,10000,4],L:[60,40,40,20000,8],XL:[80,60,50,35000,15]}
+ const defaults={multi:false,divisor:6000,rate:4,fragile:false,solo:false,fixed:false,pad:false,cap:35}
+ const patterns=['DABCE','ABCDE','BDAEC','DBACE','EDCBA','CBEDA','ADECB','BDCAE']
+ function spec(box){return sizes[box[0]?.type||'L']||sizes.L}
+ function quote(type,g,c){
+   const [x,y,z,,price]=sizes[type]
+   return price+c.rate*Math.ceil(Math.max(x*y*z/c.divisor,g/1000))
+ }
+ function fit(box,c){
+   const g=box.reduce((s,p)=>s+p.g,0)
+   const valid=Object.keys(sizes).filter(k=>{
+     const [x,y,z,m]=sizes[k]
+     return g<=m&&box.every(p=>p.x+p.w<=x&&p.y+p.d<=y&&p.z+p.h<=z)
+   })
+   return valid.sort((a,b)=>quote(a,g,c)-quote(b,g,c))[0]
+ }
+ function forward(x,m){
+   const a=m.w.map((w,j)=>Math.tanh(w.reduce((v,k,i)=>v+k*x[i],m.b[j])))
+   const y=m.v.map((v,j)=>v.reduce((s,k,i)=>s+k*a[i],m.c[j]))
+   return {a,y}
+ }
+ function priority(counts,m){
+   const {y}=forward(counts.map(x=>x/10-1),m)
+   return patterns[y.indexOf(Math.min(...y))]
+ }
+ // Integer grid in 5 cm units, independent of the primary intersection test.
+ function grid(items,boxes,c){
+   const lookup=new Map(items.map(i=>[i.id,i]))
+   let cost=0
+   for(const box of boxes){
+     const type=box[0]?.type||'L'
+     if(!box.length||!Object.hasOwn(sizes,type)||(!c.multi&&type!=='L'))return null
+     const [w,d,h,m,fee]=sizes[type],cells=new Int8Array(w*d*h/125)
+     let g=0
+     for(const p of box){
+       const i=lookup.get(p.id)
+       if(!i||(p.type||'L')!==type||p.k!==i.k)return null
+       lookup.delete(p.id)
+       if(c.solo&&i.k===3&&box.length>1)return null
+       if(p.h!==i.size[2]||!((p.w===i.size[0]&&p.d===i.size[1])||(!(c.fixed&&i.k===1)&&p.d===i.size[0]&&p.w===i.size[1])))return null
+       if([p.x,p.y,p.z].some(n=>!Number.isInteger(n)||n<0||n%5)||p.x+p.w>w||p.y+p.d>d||p.z+p.h>h)return null
+       g+=i.g
+       for(let z=p.z;z<p.z+p.h;z+=5)for(let y=p.y;y<p.y+p.d;y+=5)for(let x=p.x;x<p.x+p.w;x+=5){
+         const idx=(z*d*w+y*w*5+x*25)/125
+         if(cells[idx])return null
+         cells[idx]=1+i.k
+       }
+     }
+     if(g>Math.min(m,c.cap*1000))return null
+     for(let n=w*d/25;n<cells.length;n++){
+       const under=cells[n-w*d/25]
+       if(cells[n]&&(!under||(c.fragile&&under===5&&cells[n]!==5)))return null
+     }
+     if(c.fragile&&box.some(p=>p.k===4&&box.some(q=>q.z===p.z+p.h&&q.x<p.x+p.w&&q.y<p.y+p.d&&p.x<q.x+q.w&&p.y<q.y+q.d)))return null
+     cost+=fee+c.rate*Math.max(Math.ceil(g/1000),Math.ceil(w*d*h/c.divisor))
+   }
+   return lookup.size?null:cost
+ }
+ return {sizes,defaults,patterns,spec,quote,fit,forward,priority,grid}
+})()
+if(typeof module!=='undefined')module.exports=Market
+</script><script>const NeuralModel={"w":[[-0.31734259066361403,0.012496494654915487,-0.037510889896587005,0.08007852827963295,0.01323018766388347],[0.12798490839376342,-0.00013196632074754044,-0.005430179732278863,0.089951057574628,-0.08758776199603019],[0.12108057735212364,-0.11184531178249804,-0.13818191003117394,0.08279190589629623,0.21271813320405494],[0.018880525893509702,0.0027069216520121875,-0.03795061612900882,-0.04255767352065192,-0.2027475481326108],[0.005130652725932373,0.05032309360460271,0.21740877264850966,-0.08690189004561413,0.13591306710907955],[-0.05464080230876721,0.12629893676109344,0.026909551924745916,0.026829389161748155,0.0060921073000209216],[-0.06736269315954972,-0.14625013667910208,0.12280332349964855,0.09399874730514952,-0.013419253839471101],[0.06812979947880919,0.22663878912454155,0.13512125001216066,0.2989010648364401,0.09361665557173719],[-0.031759217508653306,0.10016984381072672,0.102757793563147,0.08306955486921538,-0.02459907775259588],[-0.008500241480722311,0.09650352594060457,0.10913308242554443,-0.054760639409583575,0.08784274296405044],[0.02906780643143246,-0.10846761712192815,0.103061118556605,0.11049570957650874,-0.07072359129544423],[0.10043447203009102,0.08316649280143505,0.09406021508931627,0.002065438718205869,0.03485043531012153]],"b":[0.11644728781385986,-0.001562570653084954,0.012178225611122659,0.01930430868322215,-0.05586602952624643,-0.037177787664907855,0.02330244734385163,0.1408377943330628,0.027638457429657537,0.006225078649313848,0.01793271910470786,-0.009226593464498695],"v":[[0.05164281671770771,0.017306552621631933,0.12902461264097506,0.08587493888233357,0.10717225546720524,-0.14708684576251702,-0.032095447614441844,0.1324884657880722,-0.025149192920710196,0.10620114403626743,0.05552643312601575,-0.029494725606875802],[-0.16770241498867886,-0.16473451488835475,0.030595678295885657,0.13293801101883382,-0.08413386233562051,0.033871050317771365,-0.21523155487270126,0.01663441543358831,-0.10178758771680405,-0.07609942787271001,-0.021314049009299528,-0.08559045402017273],[-0.10858512357915638,-0.19360793538934448,-0.06459858695573771,-0.014097178929705858,0.05982281557928346,-0.034343993306137646,0.04103677079441846,0.15304597668154216,0.07186009122456975,0.013200800998488055,0.10479153074918834,0.0725611126685737],[-0.004972642435748844,-0.04334192216702827,-0.0719901069811678,0.13209994501571307,0.013285055259830592,-0.17606069018178716,0.036064188537059484,0.14272205877560937,0.14111968974832012,0.02855384545014994,0.026112356615283692,0.06899050847310617],[0.134180756752581,-0.15408761445440936,-0.14414234575681853,0.15888655462762016,0.011751501381094378,-0.06617818796935455,-0.0025873772413040454,-0.10746329352881492,0.03877935345926483,-0.015808355876789495,0.02375082816692648,-0.09754865745410544],[0.046146718159836835,-0.14836396492206336,0.07855327950317771,-0.04441176474872991,-0.00418489750758421,-0.11059371382821369,0.009209073035279042,-0.08472634310021358,-0.033347788869676036,0.11245138650838561,-0.14330990325633985,-0.007678580676556831],[-0.05742800100010426,-0.08108557851195743,0.17717138421450845,0.04579187776471832,-0.03160153834611809,-0.12079648132734092,0.12630783841797677,-0.02963241376655805,0.0006770172972275638,-0.10005511008576648,0.07290241656856854,-0.018641323837359523],[-0.026116993868590344,-0.06992752264783285,0.015127632075424254,0.13111822829290307,-0.15151682092886679,-0.044576723178601875,0.07303443787723705,0.15427654158757637,0.1200978619181786,0.063057743010736,-0.18762857904586197,-0.03176038973197044]],"c":[-0.052472852853353916,-0.0770735901039585,0.01200290880648124,-0.00677557031262177,0.10878448128207586,0.037657274737056524,-0.012004309793345415,-0.09690788732228786],"report":{"neural":95408,"reference":97940,"wins":174,"train":1800,"test":300}}
+if(typeof module!=="undefined")module.exports=NeuralModel
+</script><script>'use strict'
+let policy={...Market.defaults}
+const labNames=['FirstFit','BestFit','EvoPack','NeuralPack']
+const topbar=(tag,name,extra='')=>`<nav><div><span class="tag">${tag}</span><h1>${name}</h1></div><div class="flex push controls">${extra}</div></nav>`
+const field=(key,label,value,min,max,step=1)=>`<label>${label}<input type="number" id="${key}" min="${min}" max="${max}" step="${step}" value="${value}" required></label>`
+const card=(a,b)=>`<div class="panel"><small>${a}</small><div class="num">${b}</div></div>`
+const fixedY=n=>'¥'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+function policyLabel(c){
+ return (c.multi?'XS–XL':'L')+' · ¥'+c.rate+'/kg · ÷'+c.divisor
+}
+function setupPanel(){
+ const c=policy
+ return `<dialog id="setup"><form id="formSetup"><div class="flex"><h3>${t('订单约束与模拟运价','Task rules & illustrative rates')}</h3><button class="push" type="button" onclick="$('setup').close()">×</button></div>
+ <div class="settings"><label>${t('运输模板','Rate preset')}<select onchange="presetRate(this.value)"><option value="">${t('自定义','Custom')}</option><option value="5000,8">${t('跨境空运','Export air')}</option><option value="6000,4">${t('快递','Parcel')}</option><option value="8000,3">${t('海外仓','Local fulfillment')}</option><option value="10000,2">${t('海运','Sea freight')}</option></select></label>
+ ${field('rate',t('运费 ¥ / kg','CNY / kg'),c.rate,1,100)}
+ ${field('divisor',t('体积系数 cm³/kg','Volume divisor'),c.divisor,1000,30000)}
+ ${field('cap',t('每箱载重上限 kg','Payload ceiling kg'),c.cap,3,35)}</div>
+ <p>${t('每箱费用 = 包材费 + 单价 × 向上取整的计费重。计费重取实重与体积重中较大值。以下箱规均为演示内尺寸，忽略箱体自重。','Fee = carton + rate × rounded-up maximum of actual and volumetric kg. Illustrative internal sizes, excluding tare.')}</p>
+ <table><thead><tr><th>BOX</th><th>cm</th><th>kg</th><th>${t('包材','Carton')}</th></tr></thead>
+ <tbody>${Object.entries(Market.sizes).map(([k,[x,y,z,g,f]])=>`<tr><td>${k}</td><td>${x} × ${y} × ${z}</td><td>${g/1000}</td><td>¥${f}</td></tr>`).join('')}</tbody></table>
+ <div class="checks">${[['multi',t('自动选箱 XS–XL（关闭时仅 L）','Multi-size XS–XL (otherwise L)')],['fragile',t('E 易碎，顶面禁止承重','E cannot support loads')],['fixed',t('B 禁止水平旋转','B fixed orientation')],['solo',t('D 必须单独装箱','D ships alone')],['pad',t('每件长宽高各增加 5 cm 缓冲','Add 5 cm to each dimension')]].map(([k,n])=>`<label><input type="checkbox" id="c_${k}" ${c[k]?'checked':''}> ${n}</label>`).join('')}</div>
+ <button class="primary">${t('应用并重新求解','Apply and solve')}</button> <button type="button" onclick="applyPolicy(true)">${t('恢复默认','Reset')}</button></form></dialog>`
+}
+function presetRate(v){if(v)[$('divisor').value,$('rate').value]=v.split(',')}
+function applyPolicy(reset=false){
+ policy={...Market.defaults}
+ if(!reset){
+   for(const k of ['rate','cap','divisor'])policy[k]=+$(k).value
+   for(const k of ['multi','solo','fixed','pad','fragile'])policy[k]=$('c_'+k).checked
+ }
+ $('setup').close()
+ counts=readCounts()
+ run(0)
+}
+function readCounts(){
+ return counts.map((n,i)=>{
+   const el=$('q'+i)
+   return + (el.value=Math.min(20,Math.max(1,Math.round(+el.value)||1)))
+ })
+}
+let study=null,studyId=0
+function beginStudy(){
+ const id=++studyId,rounds=+$('rounds').value,alpha=+$('alpha').value
+ let seed=5321
+ const stats=labNames.map(name=>({name,wins:0,valid:0,ema:0,ms:0}))
+ const phases=$('phases').checked
+ const s=study={rounds,phases,alpha,stats,series:[],cfg:{...policy},live:true}
+ function next(){
+   if(id!==studyId)return
+   const quantities=Array.from({length:5},()=>1+(seed=seed*16807%2147483647)%15)
+   const r=Pack.run(quantities,'collision',0,s.cfg)
+   const stage=phases?Math.floor(3*s.series.length/rounds):1
+   const eligible=r.rows.filter(v=>!v.bad.length&&!(stage===0&&v.name==='NeuralPack')&&!(stage===2&&v.name==='FirstFit'))
+   const {groups}=Pack.settle(r.base,r.items,eligible,s.cfg)
+   const best=Math.min(r.base.cost,eligible[0].cost)
+   const rate=1-best/r.base.cost
+   for(const v of stats){
+     const row=eligible.find(x=>x.name===v.name)
+     if(!row){v.ema=0;continue}
+     v.active=(v.active||0)+1
+     if(!row.bad.length)v.valid++
+     if(row.cost===best&&row.gain>0)v.wins++
+     v.ema=s.series.length?(1-alpha)*v.ema+alpha*row.share:row.share
+     v.ms+=r.events.filter(e=>e.name===v.name).reduce((a,b)=>a+b.ms,0)
+   }
+   s.series.push({round:s.series.length+1,quantities,rate,base:r.base.cost,local:Math.min(r.base.cost,...eligible.filter(v=>v.name==="BestFit"||v.name==="FirstFit").map(v=>v.cost)),best,stage,groups:groups.length,hhi:eligible.reduce((a,v)=>a+v.share**2,0),weights:stats.map(v=>v.ema)})
+   s.live=s.series.length<rounds
+   if(section===4&&(!s.live||s.series.length%5===0||s.series.length===1))evolution()
+   if(s.live)setTimeout(next,0)
+ }
+ next()
+}
+function evolution(){
+ if(publicView){publicScreen();return}
+ const s=study,n=s?.series.length||0,rep=NeuralModel.report
+ const avg=k=>s.series.reduce((v,r)=>v+r[k],0)/n
+ const line=(points,color)=>`<polyline points="${points.map((v,i)=>[10+660*i/Math.max(1,points.length-1),178-v*167].join(',')).join(' ')}" stroke="${color}" stroke-width="2" fill="none"/>`
+ $('desk').innerHTML=topbar('03 / EVOLUTION',t('多轮实验','Multi-round study'),`
+ <button id="publicEntry" class="on" onclick="goPublic(true)">${t('公开数据基准','Public benchmark')} ↗</button>
+ <label><input id="phases"  type="checkbox" style="width:auto" ${s?.phases?'checked':''} ${s?.live?'disabled':''}> ${t('模拟加入与退出','Simulate churn')}</label>
+ <select id="rounds"  ${s?.live?'disabled':''}>${[10,50,100,500].map(v=>`<option value="${v}" ${v===(s?.rounds||50)?'selected':''}>${v} ${t('轮','rounds')}</option>`).join('')}</select>
+ <select id="alpha" ${s?.live?'disabled':''}>${[.1,.2,.5].map(v=>`<option value="${v}" ${v===(s?.alpha||.2)?'selected':''}>α = ${v}</option>`).join('')}</select>
+ <button id="study" class="primary" onclick="${s?.live?'studyId++;study.live=false;evolution()':'beginStudy()'}">${s?.live?t('停止','Stop'):t('开始实验','Run study')}</button>
+ ${n?`<button onclick="saveData(study,'study')">↓ JSON</button>`:''}`)
+ +`<div class="columns"><section class="panel"><div class="flex"><h3>${t('矿工滚动权重','Miner EMA')}</h3><small class="push">${n} / ${s?.rounds||50} · ${policyLabel(s?.cfg||policy)}</small></div>
+ ${n?`<svg class="series" viewBox="0 0 690 200">${[0,.5,1].map(x=>`<path d="M10 ${178-167*x}h660" stroke="var(--b)"/><text x="10" y="${190-167*x}" fill="var(--m)" font-size="11">${x*100}%</text>`).join('')}${s.stats.map((v,i)=>line(s.series.map(r=>r.weights[i]),colors[i])).join('')}</svg>
+  ${s.phases?`<small>${t('前 1/3 轮 NeuralPack 不计入竞争，中段加入，末段 FirstFit 退出。退出权重置零，胜率和耗时仅统计参赛轮。','NeuralPack joins after one third. FirstFit exits in the final third. Rates use active rounds.')}</small>`:''}
+ <div class="scroll"><table><thead><tr><th>Miner</th><th>EMA</th><th>${t('胜率','Wins')}</th><th>${t('有效率','Valid')}</th><th>ms</th></tr></thead>
+ <tbody>${s.stats.map((v,i)=>`<tr><td><span class="dot" style="background:${colors[i]}"></span> ${v.name}</td><td>${pct(v.ema)}</td><td>${v.active?pct(v.wins/v.active):'—'}</td><td>${v.active?pct(v.valid/v.active):'—'}</td><td>${v.active?(v.ms/v.active).toFixed(2):'—'}</td></tr>`).join('')}</tbody></table></div>
+ <p>${t('平均节约率','Mean savings')} <strong>${ratio(avg('rate'))}</strong>　 ·　${t('平均有效方案组','Mean groups')} ${avg('groups').toFixed(2)}　 ·　HHI ${avg('hhi').toFixed(3)}</p>`:
+ `<div class="emptylab"><b>4 ${t('种算法','algorithms')} × 10–500 ${t('轮','rounds')}</b><p>${t('用相同随机种子重复实验，比较不同矿工在新订单上的表现。','Run seeded trials on unseen combinations.')}</p><button class="primary" onclick="beginStudy()">▶ ${t('生成订单并运行','Generate and run')}</button></div>`}
+ <p class="hint">${t('每轮固定种子生成新订单，使用启动时的运价与约束，不含复制矿工。首轮用实际权重初始化，之后 EMA = (1−α) × 上轮 + α × 本轮；无收益轮衰减。并列最优且有节约均计胜。HHI 为单轮权重平方和。ms 为本机平均计算时间。','Seeded orders use settings at launch without clones. EMA starts at round one and decays on zero-gain rounds. Tied positive winners count. HHI sums squared shares. Timings are local averages.')}</p></section>
+ <aside class="panel"><h3>NeuralPack</h3><div class="big">5 → 12 → 8</div>
+ <p>${t('输入五类商品数量，隐层用 tanh，输出八个候选排列的相对成本预测。取预测最低者交给 BestFit 放置。','A tanh network predicts relative costs for eight SKU orders, then BestFit places items.')}</p>
+ <div class="proof">${t('当前订单排序','Current order')}<p><strong>${result.pattern.split('').join(' → ')}</strong></p></div>
+ <p>${rep.train} ${t('笔合成训练订单','training samples')} · ${rep.test} ${t('笔独立测试','held out')}<br>BestFit　¥${rep.reference.toLocaleString()}<br>NeuralPack　¥${rep.neural.toLocaleString()}<br>${t('测试集合计节约','Test savings')} ${ratio(1-rep.neural/rep.reference)}<br>${t('低于 BestFit 的订单','Cheaper than BestFit')}　${rep.wins} / ${rep.test}</p>
+ <small>${t('固定 L 箱和默认费率的离线测试。多轮实验使用冻结模型，仅更新表现权重。','Offline holdout, L only, default rates. Trials update scores, not model parameters.')}</small></aside></div>`
+}
+function saveData(data,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+ a.download='packmind-'+name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script><script>'use strict'
+const cad={scale:1,wire:false,opacity:1,dimensions:true}
+function cadReset(){angle=-.68;lift=.56;Object.assign(cad,{scale:1,wire:false,opacity:1,dimensions:true})}
+function setScale(n){
+ cad.scale=Math.min(3,Math.max(.4,n))
+ $('zoomLevel').textContent=Math.round(100*cad.scale)+'%'
+ draw()
+}
+function camera(i){
+ const views=[[-Math.PI/4,Math.asin(1/Math.sqrt(3))],[0,Math.PI/2],[0,0],[Math.PI/2,0]]
+ ;[angle,lift]=views[i]
+ setScale(1)
+}
+function fullView(){
+ const view=$('scene').closest('.view')
+ if(document.fullscreenElement)document.exitFullscreen()
+ else if(view.requestFullscreen)view.requestFullscreen().catch(()=>view.classList.toggle('large'))
+ else view.classList.toggle('large')
+}
+document.addEventListener('fullscreenchange',()=>requestAnimationFrame(draw))
+function cadPanel(){
+ return `<div class="cad toolrow">
+ ${['ISO',t('顶','Top'),t('正','Front'),t('侧','Side')].map((n,i)=>`<button class="mini" onclick="camera(${i})">${n}</button>`).join('')}
+ <button id="wire" class="mini ${cad.wire?'on':''}" onclick="cad.wire=!cad.wire;this.classList.toggle('on');draw()">${t('线框','Wire')}</button>
+ <button class="mini ${cad.dimensions?'on':''}" onclick="cad.dimensions=!cad.dimensions;this.classList.toggle('on');draw()">${t('尺寸','Size')}</button>
+ <input type="range" min="10" max="100" value="${100*cad.opacity}" aria-label="${t('不透明度','Opacity')}" title="${t('商品不透明度','Opacity')}" oninput="cad.opacity=this.value/100;draw()">
+ <button class="mini" id="zoomLevel" onclick="setScale(1)">${Math.round(cad.scale*100)}%</button>
+ <button class="mini" title="${t('全屏','Fullscreen')}" onclick="fullView()">⛶</button></div>`
+}
+function cadOverlay(ctx,point,w,h,L,W,H){
+ ctx.save()
+ const origin=point(0,0,0)
+ ctx.font='bold 11px Consolas';ctx.textAlign='center'
+ const vectors=[[L,0,0],[0,W,0],[0,0,H]]
+ vectors.forEach((v,i)=>{
+   const end=point(...v),x=(end[0]-origin[0])/v[i],y=(end[1]-origin[1])/v[i]
+   const len=Math.hypot(x,y)
+   if(len<.01)return
+   const X=-w/2+39,Y=h/2-42
+   ctx.strokeStyle=ctx.fillStyle=['#d44154','#01885e','#286ad7'][i]
+   ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X+23*x/len,Y+23*y/len);ctx.stroke()
+   ctx.fillText('XYZ'[i],X+31*x/len,Y+31*y/len+4)
+ })
+ if(cad.dimensions){
+   ctx.textAlign='right';ctx.font='12px Consolas, monospace'
+   ctx.fillStyle='#ffffffdc';ctx.fillRect(w/2-153,-h/2+4,148,22)
+   ctx.fillStyle='#254763';ctx.fillText([L,W,H].join(' × ')+' cm',w/2-11,-h/2+19)
+   if(!spread&&!gap){
+     const sx=Math.sin(angle)>0?0:L,sy=Math.cos(angle)>0?0:W
+     const edges=[[[0,sy,0],[L,sy,0]],[[sx,0,0],[sx,W,0]],[[sx,sy,0],[sx,sy,H]]]
+     ctx.textAlign='center'
+     edges.forEach(([u,v],i)=>{
+       const [x0,y0]=point(...u),[x1,y1]=point(...v)
+       if(Math.hypot(x1-x0,y1-y0)<50)return
+       const x=(x0+x1)/2,y=(y0+y1)/2
+       ctx.fillStyle='#213854d9';ctx.fillRect(x-14,y-9,28,18)
+       ctx.fillStyle='white';ctx.fillText([L,W,H][i],x,y+4)
+     })
+   }
+ }
+ ctx.restore()
+}
+let nodeIndex=-1
+function progressRing(name,log){
+ const event=log.findLast(e=>e.name===name)
+ const f=event?(event.iteration||160)/160:0
+ return `<circle cx="-81" r="7" fill="var(--paper)" stroke="var(--b)" stroke-width="3"/><circle cx="-81" r="7" fill="none" stroke="var(--g)" stroke-width="3" stroke-dasharray="${44*f} 45" transform="rotate(-90 -81 0)"/>`
+}
+function flowPaths(pos,miners,last,Y,done){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||paused&&!done)return ''
+ const dot=(path,color='var(--g)',dur=1.6)=>`<circle r="4.5" fill="${color}"><animateMotion dur="${dur}s" repeatCount="indefinite" path="${path}"/></circle>`
+ return pos.map((y,i)=>{
+   if(!done&&miners[i]!==last?.name)return ''
+   const wire=`M150 ${Y} C205 ${Y} 192 ${y} 245 ${y} L385 ${y} C440 ${y} 430 ${Y} 473 ${Y}`
+   if(!done)return dot(wire,miners[i]==='Probe'?'#d44154':'var(--g)',.44)
+   const r=result.rows.find(v=>v.name===miners[i])
+   return r?.share?dot(`M736 ${Y} C690 -8 435 -8 380 ${y}`,'#e59922',1.3+i*.21):''
+ }).join('')
+}
+function nodeDetail(i){
+ nodeIndex=i
+ const name=[...labNames,'Probe','Echo 1','Echo 2'][i]
+ const list=(race?historyLog:result.events).filter(e=>e.name===name),e=list.at(-1)
+ const r=!race&&result.rows.find(v=>v.name===name)
+ $('nodeDetail').innerHTML=`<div class="proof"><div class="flex"><strong>${name}</strong>
+ <small>${list.reduce((a,b)=>a+b.ms,0).toFixed(2)} ms</small>
+ <button class="push mini" onclick="nodeIndex=-1;$('nodeDetail').innerHTML=''">×</button></div>
+ <p>${e?describe(e):t('等待发题','Waiting')} ${e?.iteration?'/160':''} ${e?.pattern?' · '+e.pattern:''}
+ ${r?' · '+t('奖励权重 ','Share ')+ratio(r.share):''}</p>
+ ${r?`<button class="mini" onclick="choose(${result.rows.indexOf(r)});showPage(0)">${t('检查方案','Inspect')}</button>`:''}</div>`
+}
+</script><script>'use strict'
+const Pack=(()=>{
+ const M=typeof module==='undefined'?Market:require('./market')
+ const model=typeof module==='undefined'?NeuralModel:require('./model')
+ const kinds=[[30,20,10,1100],[40,15,10,1600],[20,15,10,600],[20,20,20,2100],[30,10,10,450]]
+ const volume=a=>a[0]*a[1]*a[2]
+ function order(counts,c=M.defaults){
+   return counts.flatMap((n,k)=>Array.from({length:n},(_,j)=>({id:'ABCDE'[k]+(j+1),k,size:kinds[k].slice(0,3).map(v=>v+(c.pad?5:0)),g:kinds[k][3]})))
+ }
+ const overlap=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.d&&b.y<a.y+a.d
+ function check(items,boxes,c=M.defaults){
+   const rest=new Map(items.map(i=>[i.id,i])),bad=new Set()
+   let cost=0,capacity=0
+   for(const box of boxes){
+     const type=box[0]?.type||'L'
+     if(!Object.hasOwn(M.sizes,type)||(!c.multi&&type!=='L')){bad.add('shape');continue}
+     const [L,W,H,limit]=M.sizes[type]
+     capacity+=L*W*H
+     let mass=0
+     if(!box.length)bad.add('empty')
+     for(const p of box){
+       const i=rest.get(p.id)
+       if(!i){bad.add('list');continue}
+       rest.delete(p.id)
+       mass+=i.g
+       if(p.k!==i.k||(p.type||'L')!==type||p.x%5||p.y%5||p.z%5)bad.add('shape')
+       if(c.fixed&&i.k===1&&p.w!==i.size[0])bad.add('shape')
+       if(c.solo&&i.k===3&&box.length!==1)bad.add('solo')
+       if(![p.x,p.y,p.z,p.w,p.d,p.h].every(Number.isSafeInteger)||p.z<0||p.x<0||p.y<0||p.x+p.w>L||p.y+p.d>W||p.z+p.h>H)bad.add('bounds')
+       if(p.h!==i.size[2]||![i.size.slice(0,2).join(),[i.size[1],i.size[0]].join()].includes([p.w,p.d].join()))bad.add('shape')
+       let support=0
+       for(const q of box)if(q!==p&&overlap(p,q)){
+         if(p.z<q.z+q.h&&q.z<p.z+p.h)bad.add('collision')
+         if(p.z===q.z+q.h&&q.k===4&&c.fragile)bad.add('fragile')
+         if(p.z===q.z+q.h)support+=(Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))*(Math.min(p.y+p.d,q.y+q.d)-Math.max(p.y,q.y))
+       }
+       if(p.z&&support!==p.w*p.d)bad.add('support')
+     }
+     if(mass>Math.min(limit,c.cap*1000))bad.add('mass')
+     cost+=M.quote(type,mass,c)
+   }
+   if(rest.size)bad.add('list')
+   return {bad:[...bad],cost,fill:items.reduce((s,i)=>s+volume(i.size),0)/Math.max(1,capacity)}
+ }
+ // Guillotine partitions: each elevated free space rests on a single parcel.
+ function solve(seq,mode,c=M.defaults,type='L'){
+   const [L,W,H,max]=M.sizes[type],limit=Math.min(max,c.cap*1000)
+   const bins=[]
+   for(const i of seq){
+     let best
+     for(const b of bins){
+       if(b.g+i.g>limit||c.solo&&(i.k===3||b.out[0].k===3))continue
+       for(const s of b.free)for(const turn of mode&&!(c.fixed&&i.k===1)?[false,true]:[false]){
+         const [a,c,h]=i.size,w=turn?c:a,d=turn?a:c
+         if(w>s.w||d>s.d||h>s.h)continue
+         const rank=mode===2?s.w*s.d*s.h:0
+         if(!best||rank<best.rank)best={b,s,w,d,h,rank}
+       }
+     }
+     if(!best){
+       if(i.size[0]>L||i.size[1]>W||i.size[2]>H||i.g>limit)return null
+       const b={g:0,out:[],free:[]}
+       bins.push(b)
+       const [w,d,h]=i.size
+       best={b,s:{x:0,y:0,z:0,w:L,d:W,h:H},w,d,h}
+     }
+     const {b,s,w,d,h}=best,{x,y,z}=s
+     b.g+=i.g
+     b.out.push({x,y,z,w,d,h,id:i.id,k:i.k,g:i.g})
+     b.free=b.free.filter(v=>v!==s)
+     b.free.push(...[{...s,x:x+w,w:s.w-w},{...s,w,y:y+d,d:s.d-d},{x,y,z:z+h,w,d,h:c.fragile&&i.k===4?0:s.h-h}].filter(t=>t.w*t.d*t.h))
+   }
+   return bins.map(b=>{
+     const carton=c.multi?M.fit(b.out,c):'L'
+     for(const p of b.out){p.type=carton;delete p.g}
+     return b.out
+   })
+ }
+ // Identity comes from the manifest. Only permutations of cartons, equivalent
+ // serial numbers and ordering within a carton are immaterial.
+ function signature(items,boxes){
+   const sku=new Map(items.map(i=>[i.id,i.k]))
+   return JSON.stringify(boxes.map(box=>JSON.stringify(box.map(p=>
+     JSON.stringify([p.type||'L',sku.get(p.id),p.x,p.y,p.z,p.w,p.d,p.h])
+   ).sort())).sort())
+ }
+ function settle(base,items,rows,c=M.defaults){
+   const unique=new Map()
+   let total=0,raw=0
+   for(const r of rows){
+     Object.assign(r,check(items,r.boxes,c),{group:null,share:0,score:0})
+     const audit=M.grid(items,r.boxes,c)
+     r.review={pairwise:r.bad.length?null:r.cost,grid:audit}
+     if(r.review.pairwise!==audit)r.bad.push('review')
+     r.gain=r.bad.length?0:Math.max(0,base.cost-r.cost)
+     if(r.bad.length)continue
+     const key=signature(items,r.boxes)
+     if(!unique.has(key)){
+       unique.set(key,{id:'G'+(unique.size+1),names:[],score:r.gain**2,gain:r.gain})
+       total+=r.gain**2
+     }
+     const g=unique.get(key)
+     g.names.push(r.name)
+     raw+=g.score
+     r.group=g.id
+   }
+   const groups=[...unique.values()]
+   for(const g of groups){
+     g.share=total?g.score/total:0
+     g.unmerged=raw?g.score*g.names.length/raw:0
+     for(const r of rows.filter(v=>v.group===g.id)){
+       r.score=g.score/g.names.length
+       r.share=g.share/g.names.length
+     }
+   }
+   return {groups,total}
+ }
+ function volumeOrder(items){return items.slice().sort((a,b)=>volume(b.size)-volume(a.size))}
+ function neural(items,pattern,c){
+   const seq=items.slice().sort((a,b)=>pattern.indexOf(a.id[0])-pattern.indexOf(b.id[0]))
+   return solve(seq,2,c)
+ }
+ function* steps(counts,fault='collision',copies=0,c=M.defaults){
+   const items=order(counts,c),sorted=volumeOrder(items)
+   const evaluate=(name,boxes)=>({name,boxes,...check(items,boxes,c)})
+   const base=evaluate('Baseline',solve(items,0,c))
+   yield {name:base.name,cost:base.cost}
+   const rows=[]
+   for(const [i,name] of ['FirstFit','BestFit'].entries()){
+     const r=evaluate(name,solve(sorted,i+1,c))
+     rows.push(r)
+     yield {name,cost:r.cost}
+   }
+   let seed=99
+   function rand(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+   let seq=sorted,champ=rows[1]
+   for(let t=0;t<160;t++){
+     const next=seq.slice()
+     for(let j=0;j<=t%7;j++){let a=rand(next.length),b=rand(next.length);[next[a],next[b]]=[next[b],next[a]]}
+     const r=evaluate('EvoPack',solve(next,2,c,c.multi&&t%3===1?'XL':'L'))
+     const improved=!r.bad.length&&r.cost<champ.cost
+     if(!r.bad.length&&r.cost<=champ.cost){seq=next;champ=r}
+     if(improved||t===0||t%40===39)yield {name:'EvoPack',cost:champ.cost,iteration:t+1}
+   }
+   rows.push({...champ,name:'EvoPack'})
+   const pattern=M.priority(counts,model)
+   const ai=evaluate('NeuralPack',neural(items,pattern,c))
+   rows.push(ai)
+   yield {name:ai.name,cost:ai.cost,pattern}
+   const fake=structuredClone(base.boxes),box=fake.find(b=>b.length>1)||fake[0]
+   if(fault==='collision'){
+     if(!box[1])box.push(fake.pop()[0])
+     Object.assign(box[1],{x:5*Math.floor(box[0].w/10),y:0,z:0,type:box[0].type})
+   }
+   if(fault==='list')box.pop()
+   if(fault==='bounds')box[0].x=80
+   if(fault==='mass'){while(fake.length>1)fake[0].push(...fake.pop());for(const p of fake[0])p.type='L'}
+   rows.push(evaluate('Probe',fake))
+   yield {name:'Probe',bad:rows.at(-1).bad}
+   rows.sort((a,b)=>!!a.bad.length-!!b.bad.length||a.cost-b.cost)
+   for(let i=1;i<=copies;i++){
+     const boxes=structuredClone(rows[0].boxes).reverse()
+     // Reassign same-SKU serials without changing the order of placements.
+     for(const k of kinds.keys()){
+       const ps=boxes.flat().filter(p=>p.k===k),ids=ps.map(p=>p.id)
+       ps.forEach((p,j)=>p.id=ids[(j+i)%ids.length])
+     }
+     const r=evaluate('Echo '+i,boxes)
+     rows.splice(rows.length-1,0,r)
+     yield {name:r.name,cost:r.cost}
+   }
+   rows.sort((a,b)=>!!a.bad.length-!!b.bad.length||a.cost-b.cost)
+   yield {name:'Validator'}
+   return {base,rows,items,config:{...c},pattern,rule:'square',...settle(base,items,rows,c)}
+ }
+ function run(...args){
+   const gen=steps(...args),events=[]
+   while(true){
+     const start=performance.now(),{value,done}=gen.next(),ms=performance.now()-start
+     if(done)return {...value,events:[...events,{name:'Rewards',ms}]}
+     events.push({...value,ms})
+   }
+ }
+ return {run,steps,check,order,kinds,signature,settle,neural,volumeOrder}
+})()
+if(typeof module!=='undefined')module.exports=Pack
+</script><script>let theme=0,isolatePair=true,pair=0,hits=[]
+try{theme=Number(localStorage.getItem('pm.theme'))||0}catch{}
+let layout=0,spread=0,target=0,frame=0,basePage=0
+function expand(to,instant=false){
+ cancelAnimationFrame(frame)
+ target=to
+ const start=spread,begin=performance.now()
+ const duration=instant||matchMedia('(prefers-reduced-motion: reduce)').matches?0:420
+ function tick(now){
+   const u=duration?Math.min(1,(now-begin)/duration):1
+   spread=start+(to-start)*u*u*(3-2*u)
+   const slider=$('spread')
+   slider.value=Math.round(spread*100)
+   $('amount').textContent=slider.value+'%'
+   $('explode').classList.toggle('on',target>0)
+   $('explode').textContent=target?t('收拢','Assemble'):t('爆炸视图','Explode')
+   draw()
+   if(u<1)frame=requestAnimationFrame(tick)
+ }
+ tick(begin)
+}
+function changeLayout(i){
+ clearView()
+ layout=i
+ if(i===2&&pick<0)pick=0
+ page=basePage=pair=0
+ render()
+}
+function cartonInfo(r,index){
+ const box=r.boxes[index]
+ const mass=box.reduce((v,p)=>v+Pack.kinds[p.k][3],0)/1000
+ const type=box[0]?.type||'L'
+ return type+' · '+box.length+t(' 件',' pcs')+' · '+mass.toFixed(2)+' kg'+(r.bad.length?'':' · ¥'+Market.quote(type,Math.round(mass*1000),result.config))
+}
+function intersections(box){
+ const out=[]
+ box.forEach((p,i)=>box.slice(i+1).forEach(q=>{
+   const x=Math.max(p.x,q.x),y=Math.max(p.y,q.y),z=Math.max(p.z,q.z)
+   const w=Math.min(p.x+p.w,q.x+q.w)-x,d=Math.min(p.y+p.d,q.y+q.d)-y,h=Math.min(p.z+p.h,q.z+q.h)-z
+   if(w>0&&d>0&&h>0)out.push({p,q,x,y,z,w,d,h})
+ }))
+ return out
+}
+function warning(){
+ const m=hits[pair]
+ if(!m)return ''
+ return '<div class="alert"><strong>'+m.p.id+' ∩ '+m.q.id+'</strong>'+m.w+' × '+m.d+' × '+m.h+' cm = '+(m.w*m.d*m.h).toLocaleString()+' cm³'+
+ (hits.length>1?'<button class="mini" onclick="pair=(pair+1)%hits.length;render()">'+(pair+1)+' / '+hits.length+' →</button>':'')+
+ '<button class="mini push" onclick="isolatePair=!isolatePair;render()">'+(isolatePair?t('查看整箱','Full box'):t('聚焦冲突','Isolate'))+'</button></div>'
+}
+function setTheme(i){
+ theme=i
+ try{localStorage.setItem("pm.theme",i)}catch{}
+ document.body.dataset.mode=i
+ colors.splice(0,5,...[['#659bff','#62cfc8','#ffc365','#8c82ee','#ec96bf'],['#3eb49c','#8abddc','#efb752','#a6cf70','#ad95de'],['#eaa15e','#84b3bf','#e7c25e','#6bb19f','#b799cd']][i])
+ $('themes').innerHTML=[t('冰川蓝','Glacier'),t('薄荷绿','Mint'),t('暖砂橙','Sand')].map((n,j)=>'<button class="'+(j===i?'on':'')+'" onclick="setTheme('+j+');draw()"><i style="background:'+['#2867dc','#00876e','#c06327'][j]+'"></i>'+n+'</button>').join('')
+ if(typeof drawCase==='function')drawCase()
+ document.querySelectorAll('.dot').forEach((el,j)=>el.style.background=colors[j])
+}
+
+</script><script>'use strict'
+const funds={compute:1.2,verification:.3,fee:10,orders:1000}
+const csvHeader='order_id,baseline_cny,packed_cny,extra_handling_cny'
+let dataMode=0,pilot=[],strongRef=false,report=null
+function parsePilot(text){
+ const lines=text.replace(/^\uFEFF/,'').trim().split(/\r?\n/)
+ if(lines.shift()?.trim()!==csvHeader||!lines.length||lines.length>10000)throw Error('format')
+ const seen=new Set()
+ return lines.map((line,i)=>{
+   const cells=line.split(',').map(v=>v.trim()),[id,b,p,h]=cells
+   if(cells.length!==4||!id||seen.has(id)||![b,p,h].every(v=>/^\d{1,8}(\.\d{1,2})?$/.test(v))||+b<=0)throw Error(String(i+2))
+   seen.add(id)
+   return {base:+b,best:+p,handling:+h}
+ })
+}
+function downloadTemplate(){
+ const a=document.createElement('a')
+ a.download='PackMind-pilot.csv'
+ a.href=URL.createObjectURL(new Blob(['\uFEFF'+csvHeader+'\r\n'],{type:'text/csv;charset=utf-8'}))
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+async function uploadPilot(input){
+ const file=input.files[0]
+ if(!file)return
+ try{
+   if(file.size>2000000)throw Error('format')
+   pilot=parsePilot(await file.text())
+   dataMode=2
+   if(section===5)economics()
+ }catch(e){
+   if($('importError'))$('importError').textContent=e.message==='format'?t('请用模板列名，导入 1–10,000 行 UTF-8 CSV，最大 2 MB。','Use template headers and 1–10,000 rows, UTF-8, max 2 MB.'):t('请核对金额和重复编号，行 ','Check costs and duplicate IDs, row ')+e.message
+ }finally{input.value=''}
+}
+function sourceData(){
+ if(dataMode===2)return pilot
+ if(dataMode===1)return study.series.map(r=>({base:strongRef?r.local:r.base,best:r.best,handling:0}))
+ const base=strongRef?Math.min(result.base.cost,...result.rows.filter(r=>['BestFit','FirstFit'].includes(r.name)&&!r.bad.length).map(v=>v.cost)):result.base.cost
+ return [{base,best:Math.min(base,result.rows[0].cost),handling:0}]
+}
+function analyze(rows,f){
+ const fixed=f.compute+f.verification,fee=f.fee/100,n=rows.length
+ const orders=rows.map(r=>{
+   const gross=r.base-r.best,service=Math.max(0,gross)*fee
+   const net=gross-fixed-r.handling-service
+   return {...r,gross,service,net:Math.abs(net)<1e-8?0:net}
+ })
+ const mean=k=>orders.reduce((a,r)=>a+r[k],0)/n
+ const base=mean('base'),gross=mean('gross'),service=mean('service'),handling=mean('handling'),net=mean('net')
+ const threshold=fee<1?(fixed+handling)/(1-fee):null
+ return {base,best:mean('best'),gross,net,handling,service,threshold,fixed,positive:orders.filter(r=>r.net>0).length,orders}
+}
+function economics(){
+ if((dataMode===1&&!study?.series.length)||(dataMode===2&&!pilot.length))dataMode=0
+ const names=[t('当前订单','Current order'),t('多轮样本','Trials'),t('仓库对照','Warehouse')]
+ $('desk').innerHTML=topbar('04 / ECONOMICS',t('商业价值仪表盘','Value dashboard'),`
+ <div class="layouts">${names.map((s,i)=>`<button id="source${i}" class="${i===dataMode?'on':''}" onclick="switchData(${i})">${s}</button>`).join('')}</div>
+ <button id="downloadReport" onclick="if(report)saveData(report,'economics')">↓ JSON</button>`)
+ +`<div class="dboard"><section class="dashMain">
+ <div class="flex switchline"><strong>${dataMode===2?t('导入对照数据 · 来源未核验','Imported pairs · unverified'):t('合成订单 · 模拟费率','Synthetic orders · model rates')}</strong>
+ <small>${dataMode===2?t('仅在本机处理','Local only'):policyLabel(dataMode===1?study.cfg:result.config)}</small>
+ ${dataMode!==2?`<select id="referenceMode" class="push mini" onchange="strongRef=!!this.selectedIndex;balance()"><option>${t('对照 · 原序装箱','Input order')}</option><option ${strongRef?'selected':''}>${t('对照 · 本地最佳启发式','Best local heuristic')}</option></select>`:''}
+ ${dataMode===1?`<button class="mini push" onclick="publicView=false;showPage(4)">${t('重新实验','Trials')} →</button>`:''}
+ ${dataMode===2?`<button class="mini push" onclick="pilot=[];switchData(0)">${t('清除本次导入','Clear import')}</button>`:''}</div>
+ <div id="balance"></div></section>
+ <aside class="panel inputs"><div class="flex"><h3>${t('费用假设','Assumptions')}</h3><button class="mini push" onclick="Object.assign(funds,{compute:1.2,verification:.3,fee:10,orders:1000});economics()">↺ ${t('重置','Reset')}</button></div>
+ <form id="funds">${[['compute',t('计算成本 / 单','Compute / order'),100000,.01,'¥'],['verification',t('验证成本 / 单','Validation / order'),100000,.01,'¥'],['fee',t('服务分成','Fee rate'),100,.1,'%'],['orders',t('每日订单量','Orders / day'),10000000,1,'']].map(([k,label,max,step,u])=>field(k,label+' '+u,funds[k],k==='orders'?1:0,max,step)).join('')}</form>
+ <div class="hint">${t('客户另付计算与验证费用。服务费只对正毛节约收取。月度预测按样本均值 × 日单量 × 30 天。','Customer pays compute and verification separately. Fees apply only to positive savings. Monthly projections use 30 days.')}</div>
+ <div class="pilot" id="pilot"><h3>${t('仓库试点','Warehouse pilot')}</h3>
+ <p>${t('上传同一订单的两套运费与包材合计，并记录新增操作成本。使用匿名编号。','Compare paired freight plus packaging and added labor using anonymous IDs.')}</p>
+ <input hidden type="file" id="csv" accept=".csv" onchange="uploadPilot(this)">
+ <button class="primary mini" onclick="$('csv').click()">${t('导入 CSV','Import CSV')}</button>
+ <button class="mini" onclick="downloadTemplate()">↓ ${t('模板','Template')}</button>
+ <p id="importError" class="red" role="alert"></p></div>
+ </aside></div>`
+ $('funds').oninput=balance
+ $('funds').onsubmit=e=>e.preventDefault()
+ balance()
+}
+function switchData(i){
+ if(i===1&&!study?.series.length){publicView=false;showPage(4);return}
+ if(i===2&&!pilot.length){$('csv').click();return}
+ dataMode=i;economics()
+}
+function netPlot(a){
+ const g=a.gross,cost=a.fixed+a.handling,rate=1-funds.fee/100
+ const cap=Math.max(1,Math.abs(g)*1.25,Math.min(a.threshold||0,Math.max(10,cost*3,Math.abs(g)*2)))
+ const lo=Math.min(g*1.2,0),bot=lo-cost,top=Math.max(cap*rate-cost,0)
+ const X=x=>64+474*(x-lo)/(cap-lo),Y=y=>155-126*(y-bot)/Math.max(.01,top-bot)
+ const at=x=>x-Math.max(0,x)*(1-rate)-cost
+ const tick=n=>Math.abs(n)>999?+(n/1000).toFixed(1)+'k':+n.toFixed(2)
+ const x=X(g),y=Y(a.net),q=a.threshold
+ return `<svg viewBox="0 0 568 193" class="plot" role="img" aria-label="${t('毛节约与净节约的关系','Gross versus net savings')}">
+ <rect x="64" y="${Y(0)}" width="474" height="${155-Y(0)}" fill="#fa7471" opacity=".10"/>
+ ${[top,0,bot].filter((v,i,ar)=>ar.indexOf(v)===i&&(!v||Math.abs(Y(v)-Y(0))>14)).map(v=>`<path d="M64 ${Y(v)}H538" stroke="var(--b)"/><text x="55" y="${Y(v)+4}" text-anchor="end">${tick(v)}</text>`).join('')}
+ <path d="M64 ${Y(at(lo))}L${X(0)} ${Y(-cost)}L538 ${Y(at(cap))}" stroke="var(--g)" stroke-width="3" fill="none"/>
+ ${q!==null&&q<=cap?`<path stroke="#bc7819" stroke-dasharray="5 4" d="M${X(q)} 24V155"/><circle cx="${X(q)}" cy="${Y(0)}" r="4" fill="#bc7819"/>`:''}
+ <circle cx="${x}" cy="${y}" r="6" fill="var(--g)" stroke="white" stroke-width="2"/>
+ <text x="${x>320?x-8:x+8}" y="${y-10}" style="fill:var(--g);font-weight:700" text-anchor="${x>320?'end':'start'}">${fixedY(at(g))}</text>
+ ${[0,.25,.5,.75,1].map(v=>`<text x="${64+v*474}" y="178" text-anchor="middle">${tick(lo+v*(cap-lo))}</text>`).join('')}</svg>`
+}
+function balance(){
+ report=null
+ $('downloadReport').disabled=true
+ if(!$('funds').checkValidity()){$('balance').textContent=t('请修正超出范围或空白的参数','Check input values');return}
+ for(const k of Object.keys(funds))funds[k]=+$(k).value
+ const a=analyze(sourceData(),funds),n=a.orders.length,total=a.fixed+a.service+a.handling
+ report={policy:dataMode===2?null:(dataMode===1?study.cfg:result.config),source:['synthetic','trial','import'][dataMode],reference:dataMode!==2&&strongRef?'best heuristic':dataMode===2?'paired':'baseline',assumptions:{...funds},summary:a}
+ $('downloadReport').disabled=false
+ const bars=[[t('对照成本','Reference'),a.base,'#8296aa'],[t('装箱成本','Packed'),a.best,'#609be1'],[t('含费总成本','All-in'),a.best+total,'var(--g)']]
+ const max=Math.max(a.base,a.best+total)
+ const parts=[[t('计算','Compute'),funds.compute,'#3982ce'],[t('验证','Review'),funds.verification,'#9572d1'],[t('服务费','Fee'),a.service,'#eda946'],[t('操作','Handling'),a.handling,'#d96454']]
+ const grossRate=a.gross/a.base
+ const gain=a.net>0
+ const headline=(label,v,note,key=false)=>`<div class="panel kpi ${key?'lead':''}"><small>${label}</small><div class="big ${key&&!gain?'red':''}">${v}</div><small>${note}</small></div>`
+ const summary=n>1?`<section class="panel wide"><div class="flex"><h3>${t('订单净节约分布','Net savings distribution')}</h3><small class="push">${a.positive} / ${n} ${t('笔有净收益','profitable orders')}</small></div>
+ ${histogram(a.orders)}</section>`:''
+ $('balance').innerHTML=`<div class="kpis">
+ ${headline(t('客户平均净节约 / 单','Customer net / order'),fixedY(a.net),gain?t('可覆盖费用','Costs covered'):t('建议回退基准','Review fallback'),true)}
+ ${headline(t('平均毛节约 / 单','Gross / order'),fixedY(a.gross),ratio(grossRate)+t(' · 相对对照',' vs reference'))}
+ ${headline(t('净节约率','Net saving rate'),ratio(a.net/a.base),n+t(' 笔订单',' orders'))}
+ </div>
+ <div class="charts"><section class="panel"><h3>${t('单均成本对比','Mean cost per order')}</h3>
+ ${bars.map(([k,v,col])=>`<div class="costrow"><div class="flex">${k}<strong class="push">${fixedY(v)}</strong></div><div class="rail"><i style="background:${col};width:${100*v/max}%"></i></div></div>`).join('')}
+ <small>${t('含费成本 = 装箱成本 + 右侧全部增量成本','All-in includes all incremental costs.')}</small></section>
+ <section class="panel"><h3>${t('单均增量成本','Additional costs per order')}</h3>
+ <div class="donutFlex"><div class="donut" style="background:${total?'conic-gradient('+parts.map((p,i)=>p[2]+' '+100*parts.slice(0,i).reduce((s,r)=>s+r[1],0)/total+'% '+100*parts.slice(0,i+1).reduce((s,r)=>s+r[1],0)/total+'%').join(',')+')':'var(--b)'}"><strong>${fixedY(total)}</strong></div>
+ <div class="legend">${parts.map(([k,v,col])=>`<div class="flex"><i class="dot" style="background:${col}"></i>${k}<strong class="push">${fixedY(v)}</strong></div>`).join('')}</div></div></section>
+ ${summary}
+ <section class="panel"><h3>${t('盈亏平衡点','Break-even')}</h3>
+ <p>${a.threshold===null?t('服务费占 100%，无法产生正净节约。','A 100% fee leaves no positive net.'):t('单笔毛节约需超过 ','Gross savings must exceed ')+'<strong>'+fixedY(a.threshold)+'</strong>'}</p>
+ ${netPlot(a)}<small>${t('横轴毛节约，纵轴净节约（¥）。绿蓝点为平均毛节约对应情景，按平均操作成本测算。','Gross (x) vs net (y) in CNY at mean handling cost. Marker uses mean gross savings.')}</small></section>
+ <section class="panel"><h3>${t('规模测算','Projected impact')}</h3>
+ ${[[t('客户 / 日','Customer / day'),a.net],[t('客户 / 30 天','Customer / 30 days'),a.net*30],[t('客户 / 年','Customer / year'),a.net*365],[t('平台服务收入 / 日','Service fees / day'),a.service],[t('网络净价值 / 日','Network value / day'),a.gross-a.fixed-a.handling]].map(([k,v])=>`<div class="bid">${k}<strong class="push">${fixedY(v*funds.orders)}</strong></div>`).join('')}
+ <small>${t('网络净价值不扣内部服务费，负值保留。','Network value excludes internal fee transfers. Losses retained.')}</small></section></div>`
+}
+function histogram(rows){
+ const cuts=[-Infinity,0,.00000001,10,30,60,100,Infinity]
+ const counts=cuts.slice(1).map((v,i)=>rows.filter(r=>r.net>=cuts[i]&&r.net<v).length)
+ const labels=['< 0','= 0','0–10','10–30','30–60','60–100','≥ 100']
+ return '<div class="hist">'+counts.map((v,i)=>`<div><strong>${v}</strong><i style="height:${96*v/Math.max(...counts)}px;background:${i===0?'#dc6862':i===1?'#9aaabc':'var(--g)'}"></i><small>${labels[i]}</small></div>`).join('')+'</div>'
+}
+</script><script>'use strict'
+// No wallet, order data or extrinsics. Request a single finalized block.
+const testEndpoint='wss://test.finney.opentensor.ai:443'
+function finalizedBlock(){
+ return new Promise((resolve,reject)=>{
+  const ws=new WebSocket(testEndpoint)
+  const timer=setTimeout(()=>finish(new Error('RPC timeout')),9000)
+  function finish(error,value){
+   clearTimeout(timer)
+   ws.onclose=ws.onerror=ws.onmessage=null
+   ws.close()
+   if(error)reject(error)
+   else resolve(value)
+  }
+  const ask=(id,method,params=[])=>ws.send(JSON.stringify({jsonrpc:'2.0',id,method,params}))
+  ws.onerror=e=>finish(new Error(e.message||'RPC unavailable'))
+  ws.onclose=()=>finish(new Error('Disconnected'))
+  let hash
+  ws.onopen=()=>ask(1,'chain_getFinalizedHead')
+  ws.onmessage=e=>{
+   try{
+    const {id,result:r}=JSON.parse(e.data)
+    if(id===1&&/^0x[0-9a-f]{64}$/i.test(r)){
+     hash=r
+     ask(2,'chain_getHeader',[hash])
+    }else if(id===2&&hash&&/^0x[0-9a-f]+$/i.test(r?.number)){
+     finish(null,{url:testEndpoint,block:parseInt(r.number,16),hash,time:new Date().toISOString()})
+    }else finish(new Error('Invalid RPC result'))
+   }catch(ex){finish(ex)}
+  }
+ })
+}
+let chainState=null
+function chainStatus(){
+ const el=document.getElementById('readChain')
+ if(!el)return
+ el.disabled=chainState==='loading'
+ el.textContent=chainState==='loading'?t('查询中…','Checking…'):chainState==='failed'?t('连接失败 · 重试','Failed · Retry'):chainState?t('刷新测试网','Refresh testnet'):t('只读查询测试网','Read testnet')
+ const status=document.getElementById('proofBlock')
+ status.textContent=chainState?.hash?'#'+chainState.block+' · '+new Date(chainState.time).toLocaleTimeString():''
+ status.title=chainState?.hash||testEndpoint
+}
+async function readTestnet(){
+ chainState='loading';chainStatus()
+ try{chainState=await finalizedBlock()}catch{chainState='failed'}
+ chainStatus()
+}
+if(typeof module!=='undefined'&&require.main===module)finalizedBlock().then(console.log,e=>{console.error(e.message);process.exitCode=1})
+</script><script>let section=0,copies=0,award=0,race=null,historyLog=[],clock=0,paused=false
+const ratio=n=>(100*n).toFixed(2)+'%'
+const errorName=k=>({
+ collision:t('商品重叠','Overlap'),list:t('遗漏商品','Missing item'),bounds:t('越界','Out of bounds'),
+ mass:t('超重','Overweight'),support:t('缺少支撑','Unsupported'),solo:t('需要独立包装','Requires own carton'),fragile:t('易碎品受压','Fragile load'),review:t('算法分歧','Check disputed'),empty:t('空箱','Empty carton'),shape:t('尺寸错误','Invalid size')
+})[k]
+function tabs(){
+ $('tabs').innerHTML=[[0,t('装箱竞技场','Arena')],[1,t('子网竞赛','Network')],[4,t('多轮实验','Trials')],[5,t('商业价值','Economics')]].map(([i,s])=>
+  `<button class="${section===i?'on':''}" onclick="showPage(${i})">${s}</button>`).join('')
+}
+function showPage(i){
+ if(race&&i!==1)finishRound()
+ pauseFilm()
+ section=i
+ $('app').hidden=i!==0
+ $('desk').hidden=i===0
+ tabs()
+ if(i===1)network()
+ if(i===4)evolution()
+ if(i===5)economics()
+ if(i===0)draw()
+}
+function activePlan(){return pick<0?result.base:result.rows[pick]}
+function startRound(){
+ if(race)return
+ counts=readCounts()
+ counts.forEach((v,i)=>$('q'+i).value=v)
+ if(fault==='mass'&&Pack.order(counts).reduce((s,p)=>s+p.g,0)<=20000)fault='collision'
+ race=Pack.steps(counts,fault,copies,policy)
+ historyLog=[]
+ paused=false
+ showPage(1)
+ tickRound()
+}
+function tickRound(fast=false){
+ clearTimeout(clock)
+ if(!race)return
+ const now=performance.now(),{value,done}=race.next(),ms=performance.now()-now
+ historyLog.push({...done?{name:'Rewards'}:value,ms})
+ if(done){
+   result={...value,events:historyLog}
+   race=null
+   award=basePage=0
+   choose(0)
+ }else if(!fast)clock=setTimeout(tickRound,460)
+ if(!fast)network()
+}
+function finishRound(){
+ while(race)tickRound(true)
+ if(section===1)network()
+}
+function pauseRound(){
+ paused=!paused
+ if(paused){clearTimeout(clock);network()}else tickRound()
+}
+function describe(e){
+ if(e.bad?.length)return e.bad.map(errorName).join(' · ')
+ if(e.name==='Validator')return t('复核并合并等价方案','Verify and group')
+ if(e.name==='Rewards')return t('完成平方计分','Weights assigned')
+ return (e.iteration?'#'+e.iteration+' · ':'')+money(e.cost)
+}
+function network(){
+ const log=race?historyLog:result.events,last=log.at(-1)
+ const miners=[...labNames,'Probe',...Array.from({length:copies},(_,i)=>'Echo '+(i+1))]
+ const done=!race
+ const times=log.map(e=>e.ms)
+ const node=(x,y,name,sub,state='',idx=-1)=>`<g class="node ${state}" ${idx>=0?'tabindex="0" role="button" onclick="nodeDetail('+idx+')" onkeydown="if(event.key===&quot;Enter&quot;)nodeDetail('+idx+')"':''} transform="translate(${x} ${y})">
+ ${idx>=0?progressRing(name,log):''}<rect x="-70" y="-26" width="140" height="52" rx="10"/>
+ <text y="-4">${name}</text><text y="14" class="secondary">${sub}</text></g>`
+ const H=miners.length*69,Y=H/2
+ const positions=miners.map((n,i)=>34+i*69)
+ const wires=positions.map((y,i)=>`<path class="${last?.name===miners[i]?'pulse':''}" d="M150 ${Y} C205 ${Y} 192 ${y} 245 ${y} M385 ${y} C440 ${y} 430 ${Y} 473 ${Y}"/>`).join('')
+ const entries=miners.map((n,i)=>{
+   const event=log.findLast(e=>e.name===n)
+   return node(315,positions[i],n,event?(event.bad?.length?t('无效','Rejected'):describe(event)):t('等待','Pending'),event?.bad?.length?'failed':last?.name===n?'current':event?'passed':'',i)
+ }).join('')
+ const curves=log.filter(e=>e.cost).map(e=>e.cost)
+ const floor=Math.min(...curves),span=(curves[0]-floor)||1
+ let best=Infinity
+ const points=curves.map((v,i)=>{best=Math.min(best,v);return [8+564*i/Math.max(1,curves.length-1),12+64*(curves[0]-best)/span]})
+ const board=miners.map(n=>log.findLast(e=>e.name===n)).filter(e=>e&&!e.bad?.length).sort((a,b)=>a.cost-b.cost)
+ $('desk').innerHTML=`<nav><div><span class="tag">02 / NETWORK</span><h1>${t('子网竞赛','Subnet competition')}</h1></div>
+ <span class="push">${counts.reduce((a,b)=>a+b)} ${t('件商品','items')} · ${miners.length} ${t('个节点参赛','miner nodes')}</span>
+ ${done?`<button onclick="showPage(0)">${t('查看装箱','Packing')}</button><button id="copies" onclick="demoCopies()">${copies?t('移除副本','Remove copies'):t('模拟两个副本','Add two copies')}</button><button class="primary" onclick="startRound()">${t('重新竞赛','Run again')}</button>`:`<button onclick="pauseRound()">${paused?t('继续','Resume'):t('暂停','Pause')}</button><button onclick="finishRound()">${t('直接结算','Finish now')}</button>`}</nav>
+ <div class="columns"><section class="panel">
+ <div class="flex"><h3>${t('任务流转','Task flow')}</h3><small class="push">${t('本地串行模拟','Local sequential simulation')}</small></div>
+ <div class="mapscroll"><svg class="map" viewBox="0 0 815 ${H}">
+ ${flowPaths(positions,miners,last,Y,done)}
+ <g class="links">${wires}<path class="${done?'pulse':''}" d="M613 ${Y} H667"/></g>
+ ${node(80,Y,t('订单','Order'),t('基准 ','Base ')+(log[0]?money(log[0].cost):'—'),'passed')}${entries}
+ ${node(543,Y,'Validator',done?t('已验证','Verified'):t('几何与费用','Geometry & cost'),last?.name==='Validator'?'current':done?'passed':'')}
+ ${node(737,Y,t('激励','Rewards'),done?result.groups.length+t(' 组有效方案',' groups'):t('等待结算','Pending'),done?'current':'')}
+ </svg></div>
+ <div class="toolrow status"><small>${t('点击矿工节点查看计算详情','Select a miner node for details')}</small></div>
+ <div class="toolrow status"><button class="mini" id="readChain" onclick="readTestnet()"></button><small id="proofBlock"></small><small>${t('仅查询已确认区块，矿工与权重仍为本地模拟。','Finalized head only. Miners and weights are local.')}</small></div>
+ <div id="nodeDetail"></div>
+ <div class="flex"><h3>${t('当前最低有效成本','Best valid cost')}</h3><b class="push"><em>${curves.length?money(best):'—'}</em></b></div>
+ <svg class="curve" viewBox="0 0 580 90"><polyline fill="none" stroke-width="2.5" points="${points.map(p=>p.join(',')).join(' ')}"/>${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3"/>`).join('')}</svg>
+ <small>${t('按候选提交及搜索检查点排列，包含基准回退。','Candidate and search checkpoints, including baseline fallback.')}</small>
+ </section><aside class="panel"><div class="flex"><h3>${t('有效报价','Valid bids')}</h3><small class="push">${done?t('已结算','Settled'):paused?t('已暂停','Paused'):t('实时计算','Running')}</small></div>
+ ${board.map((e,i)=>`<div class="bid"><em>0${i+1}</em>${e.name}<strong class="push">${money(e.cost)}</strong></div>`).join('')}
+ <div class="flex loghead"><strong>${t('事件记录','Event log')}</strong><small class="push">${times.reduce((a,b)=>a+b,0).toFixed(2)} ms</small></div>
+ <div class="events">${log.slice().reverse().map(e=>`<div class="${e.bad?.length?'red':''}"><strong>${e.name}</strong> ${describe(e)}<small class="push">${e.ms.toFixed(2)} ms</small></div>`).join('')}</div>
+ <p class="hint">${t('每步耗时为本机实测，精度受浏览器限制。展示间隔与暂停不计时。','Local timings exclude display delays and pauses. Browser precision applies.')}</p>
+ </aside></div>`
+ chainStatus()
+ if(nodeIndex>=0&&miners[nodeIndex])nodeDetail(nodeIndex)
+}
+function demoCopies(){
+ copies=copies?0:2
+ run(0)
+ network()
+}
+</script><script>let selected='',hover='',filterSku='',numbers=false,film=null,speed=1,playing=false,animation=0,stamp=0
+const countBefore=i=>activePlan().boxes.slice(0,i).reduce((sum,b)=>sum+b.length,0)
+function pauseFilm(){
+ cancelAnimationFrame(animation)
+ playing=false
+ if($('play'))$('play').textContent=t('▶ 播放','▶ Play')
+}
+function clearView(){
+ pauseFilm()
+ selected=hover=filterSku=''
+ film=null
+}
+function chooseItem(id){
+ pauseFilm()
+ selected=id
+ hover=''
+ film=null
+ if(id){
+   page=activePlan().boxes.findIndex(b=>b.some(p=>p.id===id))
+   filterSku=''
+ }
+ render()
+}
+function toolsFor(r){
+ if(r.bad.length)return ''
+ const all=r.boxes.flat(),n=all.length
+ const pos=film??n
+ return `<div class="toolrow">
+ <select id="sku" onchange="filterSku=this.value;selected=hover='';render()"><option value="">${t('全部 SKU','All SKUs')}</option>${['A','B','C','D','E'].map(k=>`<option ${filterSku===k?'selected':''}>${k}</option>`).join('')}</select>
+ <select id="item" onchange="chooseItem(this.value)"><option value="">${t('定位商品','Find item')}</option>${all.filter(p=>p.id.startsWith(filterSku)).map(p=>`<option ${selected===p.id?'selected':''}>${p.id}</option>`).join('')}</select>
+ <button class="mini ${numbers?'on':''}" onclick="numbers=!numbers;render()">${t('编号','Labels')}</button>
+ ${selected?`<button class="mini" onclick="chooseItem('')">× ${selected}</button>`:''}
+ </div>
+ <div class="toolrow film"><button class="mini" id="play" onclick="toggleFilm()">${playing?t('Ⅱ 暂停','Ⅱ Pause'):t('▶ 播放','▶ Play')}</button>
+ <button class="mini" onclick="seek(0)">|◀</button>
+ <input aria-label="${t('装箱进度','Packing progress')}" id="timeline" type="range" step="1" min="0" max="${n}" value="${Math.floor(pos)}" oninput="seek(+this.value)">
+ <small id="progress">${Math.floor(pos)}/${n}</small>
+ <select id="speed" onchange="speed=+this.value">${[.5,1,2,4].map(v=>`<option value="${v}" ${v===speed?'selected':''}>${v}×</option>`).join('')}</select></div>`
+}
+function reveal(pos){
+ const n=activePlan().boxes.flat().length
+ film=Math.min(n,pos)
+ let i=0
+ while(i+1<activePlan().boxes.length&&film>countBefore(i+1))i++
+ if(i!==page){page=i;render()}
+ $('timeline').value=Math.floor(film)
+ $('progress').textContent=Math.floor(film)+'/'+n
+ draw()
+ if(film>=n)pauseFilm()
+}
+function prepareFilm(){
+ selected=hover=filterSku=''
+ gap=false
+ expand(0,true)
+ render()
+}
+function seek(pos){
+ pauseFilm()
+ if(selected||filterSku||gap||spread||target)prepareFilm()
+ reveal(pos)
+}
+function toggleFilm(){
+ if(playing){pauseFilm();return}
+ const start=film===null||film>=result.items.length?0:film
+ prepareFilm()
+ playing=true
+ $('play').textContent=t('Ⅱ 暂停','Ⅱ Pause')
+ reveal(start)
+ stamp=performance.now()
+ function advance(now){
+   if(!playing)return
+   reveal(film+Math.max(0,Math.min(100,now-stamp))*speed/520)
+   stamp=now
+   if(playing)animation=requestAnimationFrame(advance)
+ }
+ animation=requestAnimationFrame(advance)
+}
+function visibleBox(){
+ const box=activePlan().boxes[page]
+ if(film===null)return box
+ const shown=Math.max(0,film-countBefore(page))
+ const part=shown%1
+ return box.slice(0,Math.ceil(shown)).map((p,i)=>i===Math.floor(shown)&&part?
+   {...p,z:p.z+Math.min(15,45-p.z-p.h)*(1-part)**2}:p)
+}
+function detail(){
+ if(!$('info'))return
+ const id=hover||selected
+ const p=activePlan().boxes[page].find(p=>p.id===id)
+ $('info').hidden=!p
+ if(!p)return
+ $('info').innerHTML=`<strong>${id}　·　BOX ${page+1}</strong>　${p.w} × ${p.d} × ${p.h} cm　·　${Pack.kinds[p.k][3]/1000} kg<br>
+ XYZ (${p.x}, ${p.y}, ${p.z}) cm　·　${t('支撑 100% · 无碰撞','100% supported · No collision')}`
+}
+function pointer(c){
+ c.onwheel=e=>{e.preventDefault();setScale(cad.scale*Math.exp(-e.deltaY*.001))}
+ let x=0,y=0,moved=false
+ function hit(e){
+   if(c.id!=='scene'||activePlan().bad.length)return ''
+   const rect=c.getBoundingClientRect()
+   const ctx=c.getContext('2d')
+   return c.targets?.findLast(o=>ctx.isPointInPath(o.path,2*(e.clientX-rect.left),2*(e.clientY-rect.top)))?.id||''
+ }
+ c.onpointerdown=e=>{x=e.clientX;y=e.clientY;moved=false;c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{
+   if(c.hasPointerCapture(e.pointerId)){
+     if(Math.hypot(e.clientX-x,e.clientY-y)<4&&!moved)return
+     moved=true;hover=''
+     angle+=(e.clientX-x)*.01;lift=Math.min(1.5,Math.max(.1,lift+(e.clientY-y)*.01))
+     x=e.clientX;y=e.clientY;draw()
+   }else if(!playing){
+     const next=hit(e)
+     if(next!==hover){hover=next;draw()}
+   }
+ }
+ c.onpointerleave=()=>{if(hover){hover='';draw()}}
+ c.onpointerup=e=>{
+   if(moved||c.id!=='scene'||activePlan().bad.length)return
+   const id=hit(e)
+   if(id||selected)chooseItem(selected===id?'':id)
+ }
+}
+</script><script>const publicCases=[{"name": "BPP-01", "specs": [[0, 1, 127, 167, 161, 20], [1, 8, 193, 286, 286, 37], [2, 6, 250, 286, 97, 20], [3, 4, 214, 341, 249, 20], [4, 5, 220, 348, 396, 48], [5, 5, 161, 413, 133, 20], [6, 3, 302, 439, 101, 20], [7, 3, 307, 479, 121, 20], [8, 9, 353, 481, 209, 50], [9, 7, 340, 545, 228, 50]], "size": [1200, 1200, 1200], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [], "sha256": "97d62d38f65dc23729cca2904232170f2c641150044974df244f27f5b77bee0e"}, {"name": "BPP-02", "specs": [[0, 1, 127, 167, 161, 20], [1, 8, 193, 286, 286, 37], [2, 6, 250, 286, 97, 20], [3, 4, 214, 341, 249, 20], [4, 5, 220, 348, 396, 48], [5, 5, 161, 413, 133, 20], [6, 3, 302, 439, 101, 20], [7, 3, 307, 479, 121, 20], [8, 9, 353, 481, 209, 50], [9, 7, 340, 545, 228, 50]], "size": [1200, 1200, 1200], "max_bins": 2, "cap": 1000, "below": [], "apart": [], "together": [], "target": [], "sha256": "0a31f3c87ca6458c145f64c9f8f594bbd2ca0558e0962912f34f613974bc30f5"}, {"name": "BPP-03", "specs": [[0, 6, 144, 186, 149, 50], [1, 1, 136, 198, 104, 43], [2, 2, 143, 198, 114, 37], [3, 6, 182, 284, 397, 20], [4, 6, 226, 291, 291, 20], [5, 5, 112, 292, 206, 20], [6, 9, 263, 349, 159, 20], [7, 4, 177, 362, 123, 20], [8, 7, 232, 411, 214, 20], [9, 6, 316, 439, 229, 46]], "size": [1100, 1100, 1100], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [], "sha256": "c723c24d530ca61d9d0d67fff0ad8423761b66cfc071efb28ff8d487b6647034"}, {"name": "BPP-04", "specs": [[0, 6, 144, 186, 149, 50], [1, 1, 136, 198, 104, 43], [2, 2, 143, 198, 114, 37], [3, 6, 182, 284, 397, 20], [4, 6, 226, 291, 291, 20], [5, 5, 112, 292, 206, 20], [6, 9, 263, 349, 159, 20], [7, 4, 177, 362, 123, 20], [8, 7, 232, 411, 214, 20], [9, 6, 316, 439, 229, 46]], "size": [1100, 1100, 1100], "max_bins": 1, "cap": 0, "below": [[2, 0], [2, 1], [2, 9], [3, 0], [3, 1], [3, 9], [4, 0], [4, 1], [4, 9], [5, 0], [5, 1], [5, 9], [6, 0], [6, 1], [6, 9], [7, 0], [7, 1], [7, 9], [8, 0], [8, 1], [8, 9]], "apart": [], "together": [], "target": [], "sha256": "224e62e317eecfb6c837eb5ddbd73b60b2900e45c996ae7ddb40cebe9120768c"}, {"name": "BPP-05", "specs": [[0, 2, 83, 156, 224, 20], [1, 5, 185, 231, 109, 38], [2, 9, 188, 305, 232, 21], [3, 9, 246, 336, 157, 43], [4, 9, 254, 361, 193, 20], [5, 1, 279, 411, 236, 20], [6, 3, 239, 456, 205, 50], [7, 5, 320, 462, 87, 20], [8, 5, 342, 561, 137, 20], [9, 5, 391, 593, 125, 50]], "size": [1100, 1100, 1100], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [], "sha256": "78dfddd4f5370c753cb247d799b3ab66eb927a1788098ca15a6883024c330d3f"}, {"name": "BPP-06", "specs": [[0, 2, 83, 156, 224, 20], [1, 5, 185, 231, 109, 38], [2, 9, 188, 305, 232, 21], [3, 9, 246, 336, 157, 43], [4, 9, 254, 361, 193, 20], [5, 1, 279, 411, 236, 20], [6, 3, 239, 456, 205, 50], [7, 5, 320, 462, 87, 20], [8, 5, 342, 561, 137, 20], [9, 5, 391, 593, 125, 50]], "size": [1100, 1100, 1100], "max_bins": 2, "cap": 0, "below": [], "apart": [[4, 7], [7, 9]], "together": [], "target": [], "sha256": "313e6d43dc35ba833fb0364e096985ec1a7ef579110d3ca56a423dea41623cc9"}, {"name": "BPP-07", "specs": [[0, 8, 166, 232, 208, 50], [1, 7, 280, 300, 279, 20], [2, 2, 216, 314, 128, 20], [3, 4, 285, 343, 154, 28], [4, 4, 244, 350, 460, 20], [5, 8, 371, 400, 233, 20], [6, 1, 263, 423, 189, 20], [7, 5, 159, 426, 284, 20], [8, 6, 377, 457, 204, 20], [9, 1, 268, 459, 181, 20]], "size": [1200, 1200, 1200], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [], "sha256": "6e06fd72a8459c6a27706ec062cbd20556e2fff1b71e0f8e58c0ba1209564fac"}, {"name": "BPP-08", "specs": [[0, 8, 166, 232, 208, 50], [1, 7, 280, 300, 279, 20], [2, 2, 216, 314, 128, 20], [3, 4, 285, 343, 154, 28], [4, 4, 244, 350, 460, 20], [5, 8, 371, 400, 233, 20], [6, 1, 263, 423, 189, 20], [7, 5, 159, 426, 284, 20], [8, 6, 377, 457, 204, 20], [9, 1, 268, 459, 181, 20]], "size": [1200, 1200, 1200], "max_bins": 2, "cap": 0, "below": [], "apart": [[4, 8]], "together": [[0, 3], [0, 8]], "target": [], "sha256": "4391c8342a2952c2903542e31a7ab11116a3e3e718366ac5272b0ea6b1d7bb96"}, {"name": "BPP-09", "specs": [[0, 6, 218, 247, 216, 20], [1, 1, 215, 265, 64, 20], [2, 3, 220, 296, 267, 20], [3, 2, 171, 307, 101, 50], [4, 3, 280, 318, 298, 20], [5, 8, 265, 321, 138, 20], [6, 7, 185, 349, 157, 20], [7, 6, 297, 358, 151, 50], [8, 8, 207, 362, 107, 20], [9, 3, 201, 399, 96, 20]], "size": [1500, 1500, 1500], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [750, 750], "sha256": "a501d469e9143b081ca7110cb3acaef392b3903cef58ea4211ae92940da026aa"}, {"name": "BPP-10", "specs": [[0, 9, 114, 207, 181, 27], [1, 6, 158, 220, 101, 20], [2, 7, 206, 270, 199, 20], [3, 1, 192, 280, 189, 49], [4, 8, 213, 291, 192, 20], [5, 6, 211, 297, 133, 20], [6, 6, 227, 298, 294, 50], [7, 1, 220, 318, 199, 50], [8, 3, 217, 325, 189, 20], [9, 4, 390, 525, 139, 20]], "size": [1500, 1500, 1500], "max_bins": 1, "cap": 0, "below": [], "apart": [], "together": [], "target": [900, 500], "sha256": "bf9b1d0c00b61fafed393f54a7cf07b0225c4ca0b534a4e8b1a01104bb039b03"}, {"name": "BPP-11", "specs": [[0, 6, 218, 247, 216, 50], [1, 2, 215, 265, 64, 20], [2, 3, 220, 296, 267, 20], [3, 6, 171, 307, 101, 20], [4, 1, 280, 318, 298, 20], [5, 2, 265, 321, 138, 20], [6, 3, 185, 349, 157, 20], [7, 5, 297, 358, 151, 50], [8, 6, 207, 362, 107, 20], [9, 4, 201, 399, 96, 20]], "size": [900, 900, 900], "max_bins": 2, "cap": 800, "below": [[1, 0], [1, 7], [2, 0], [2, 7], [3, 0], [3, 7], [4, 0], [4, 7], [5, 0], [5, 7], [6, 0], [6, 7], [8, 0], [8, 7], [9, 0], [9, 7]], "apart": [[7, 9]], "together": [[0, 3], [0, 8]], "target": [750, 750], "sha256": "f58c104ad2049ea676bb9014cfb4f36c7accb5e258c4da1a3b91e0c84a5f1af2"}, {"name": "BPP-12", "specs": [[0, 3, 218, 247, 216, 20], [1, 3, 215, 265, 64, 20], [2, 5, 220, 296, 267, 20], [3, 6, 171, 307, 101, 50], [4, 3, 280, 318, 298, 50], [5, 2, 265, 321, 138, 20], [6, 4, 185, 349, 157, 20], [7, 3, 297, 358, 151, 20], [8, 4, 207, 362, 107, 20], [9, 5, 201, 399, 96, 20]], "size": [1000, 1000, 1000], "max_bins": 2, "cap": 900, "below": [[0, 3], [0, 4], [1, 3], [1, 4], [2, 3], [2, 4], [5, 3], [5, 4], [6, 3], [6, 4], [7, 3], [7, 4], [8, 3], [8, 4], [9, 3], [9, 4]], "apart": [[4, 8]], "together": [[2, 4]], "target": [500, 500], "sha256": "e4a2c44792c2b6175f5f4ea8957f9c27bb841f76f6b3ef26a8cde98635dfa621"}]
+if(typeof module!=='undefined')module.exports=publicCases
+</script><script>'use strict'
+// Operate in the original dataset units, without rescaling to the demo grid.
+const Benchmark=(()=>{
+ const names=['InputFit','VolumeFit','SpaceFit','SupportFit']
+ const sum=(a,f)=>a.reduce((v,p)=>v+f(p),0)
+ const volume=p=>p.w*p.d*p.h
+ function manifest(t){
+   return t.specs.flatMap(([k,n,w,d,h,g])=>Array.from({length:n},(_,i)=>({id:k+'-'+i,k,w,d,h,g})))
+ }
+ function solve(t,method,variant=0){
+   const low=new Set(t.below.map(pair=>pair[1]))
+   const tied=new Set(t.together.flat())
+   const reserved=new Set()
+   for(const [a,b] of t.apart){
+     if(tied.has(a))reserved.add(b)
+     if(tied.has(b))reserved.add(a)
+   }
+   const order=manifest(t)
+   if(method===3)order.sort((a,b)=>variant%2?b.w*b.d-a.w*a.d:volume(b)-volume(a))
+   else if(method)order.sort((a,b)=>volume(b)-volume(a))
+   order.sort((a,b)=>Number(low.has(b.k))-Number(low.has(a.k))||Number(tied.has(b.k))-Number(tied.has(a.k)))
+   const bins=[]
+   for(const item of order){
+     const {k,id,g,w:A,d:B,h:C}=item
+     const turns=[[A,B,C],[A,C,B],[B,A,C],[B,C,A],[C,A,B],[C,B,A]]
+     let best,bin
+     const maxIndex=bins.length+1;for(let i=0;i<=maxIndex;i++){
+       if(!bins[i])bins.push({slots:[[0,0,0,...t.size]],box:[],mass:0,top:0})
+       bin=bins[i]
+       if((t.cap&&bin.mass+g>t.cap)||(!i&&reserved.has(k))||(i&&tied.has(k)))continue
+       if(t.apart.some(([a,b])=>bin.box.some(q=>(a===k&&b===q.k)||(b===k&&a===q.k))))continue
+       for(const [x,y,z0,X,Y,Z] of bin.slots){
+         const z=low.has(k)?z0:Math.max(z0,bin.top)
+         for(const [w,d,h] of method?turns:[turns[0]]){
+           if(x+w>X||y+d>Y||z+h>Z)continue
+           if(method===3&&z&&!bin.box.some(q=>q.z+q.h===z&&q.x<=x&&q.y<=y&&q.x+q.w>=x+w&&q.y+q.d>=y+d))continue
+           const rank=method===1?[z+h,y,x]:method===2?[z,x,y,h]:method===3?[[z?0:1,w*d,z,y,x],[z?0:1,-w*d,z,y,x],[z,y,x,h],[z+h,y,x],[z?0:1,z,y,x,h]][Math.floor(variant/2)]:[z,y,x,h]
+           const diff=best?rank.findIndex((v,j)=>v!==best.rank[j]):-1
+           if(!best||(diff>=0&&rank[diff]<best.rank[diff]))best={rank,p:{x,y,z,w,d,h,k,id}}
+         }
+       }
+       if(best)break
+     }
+     if(!best)return []
+     const {x,y,z,w,d,h}=best.p
+     bin.box.push(best.p)
+     bin.mass+=g
+     if(low.has(k))bin.top=Math.max(bin.top,z+h)
+     // Split every intersected free space, then prune contained cuboids.
+     const next=[]
+     for(const s of bin.slots){
+       const [a,b,c,U,V,R]=s
+       if(x>=U||x+w<=a||y>=V||y+d<=b||z>=R||z+h<=c){next.push(s);continue}
+       if(x>a)next.push([a,b,c,x,V,R])
+       if(y>b)next.push([a,b,c,U,y,R])
+       if(z>c)next.push([a,b,c,U,V,z])
+       if(x+w<U)next.push([x+w,b,c,U,V,R])
+       if(y+d<V)next.push([a,y+d,c,U,V,R])
+       if(z+h<R)next.push([a,b,z+h,U,V,R])
+     }
+     const length=s=>s[3]+s[4]+s[5]-s[0]-s[1]-s[2]
+     bin.slots=[]
+     for(const s of next.sort((a,b)=>length(b)-length(a))){
+       if(!bin.slots.some(([a,b,c,U,V,R])=>a<=s[0]&&b<=s[1]&&c<=s[2]&&U>=s[3]&&V>=s[4]&&R>=s[5]))bin.slots.push(s)
+     }
+   }
+   const boxes=bins.map(b=>b.box).filter(b=>b.length)
+   if(t.target.length)for(const box of boxes){
+     for(const [i,[x,w]] of [['x','w'],['y','d']].entries()){
+       const weight=p=>t.specs[p.k][5]
+       const center=sum(box,p=>(p[x]+p[w]/2)*weight(p))/sum(box,weight)
+       const edge=Math.max(...box.map(p=>p[x]+p[w]))
+       const options=[center,edge-center].map((v,flip)=>{
+         const delta=Math.min(t.size[i]-edge,Math.max(0,Math.round(t.target[i]-v)))
+         return {delta,flip,dist:Math.abs(t.target[i]-v-delta)}
+       })
+       const {delta,flip}=options.sort((a,b)=>a.dist-b.dist)[0]
+       for(const p of box)p[x]=delta+(flip?edge-p[x]-p[w]:p[x])
+     }
+   }
+   return boxes
+ }
+ function audit(t,boxes){
+   const items=manifest(t),rest=new Map(items.map(p=>[p.id,p])),errors=new Set(),loc=new Map(),offset=[],unsupported=[]
+   const [L,W,H]=t.size
+   if(!boxes.length||boxes.length>t.max_bins)errors.add('bins')
+   const shape=p=>[p.w,p.d,p.h].sort((a,b)=>a-b).join()
+   boxes.forEach((box,index)=>{
+     let mass=0,mx=0,my=0
+     if(!box.length)errors.add('empty')
+     for(const p of box){
+       const item=rest.get(p.id)
+       if(!item||item.k!==p.k){errors.add('manifest');continue}
+       rest.delete(p.id)
+       if(shape(item)!==shape(p))errors.add('rotation')
+       if(![p.x,p.y,p.z,p.w,p.d,p.h].every(Number.isInteger)||Math.min(p.x,p.y,p.z)<0||p.x+p.w>L||p.y+p.d>W||p.z+p.h>H)errors.add('bounds')
+       if(!loc.has(p.k))loc.set(p.k,new Set())
+       loc.get(p.k).add(index)
+       mass+=item.g;mx+=(p.x+p.w/2)*item.g;my+=(p.y+p.d/2)*item.g
+       let area=0
+       for(const q of box)if(q!==p){
+         const dx=Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x)
+         const dy=Math.min(p.y+p.d,q.y+q.d)-Math.max(p.y,q.y)
+         if(dx>0&&dy>0){
+           if(p.z<q.z+q.h&&q.z<p.z+p.h)errors.add('collision')
+           if(p.z===q.z+q.h)area+=dx*dy
+         }
+       }
+       if(p.z>0&&area!==p.w*p.d)unsupported.push(p.id)
+     }
+     if(t.cap&&mass>t.cap)errors.add('weight')
+     for(const [a,b] of t.below){
+       const high=box.filter(p=>p.k===a),low=box.filter(p=>p.k===b)
+       if(high.length&&low.length&&Math.min(...high.map(p=>p.z))<Math.max(...low.map(p=>p.z+p.h)))errors.add('position')
+     }
+     if(t.target.length&&mass)offset.push(+Math.hypot(mx/mass-t.target[0],my/mass-t.target[1]).toFixed(2))
+   })
+   if(rest.size)errors.add('manifest')
+   for(const [a,b] of t.apart)if([...(loc.get(a)||[])].some(v=>loc.get(b)?.has(v)))errors.add('incompatible')
+   for(const [a,b] of t.together)if(new Set([...(loc.get(a)||[]),...(loc.get(b)||[])]).size!==1)errors.add('affinity')
+   const fill=boxes.length?sum(boxes,box=>sum(box,volume))/(L*W*H*boxes.length):null
+   return {errors:[...errors],offset,unsupported,fill}
+ }
+ function run(task,i){
+   const start=performance.now()
+   let boxes=solve(task,i),review=audit(task,boxes)
+   for(let v=1;i===3&&v<10&&review.errors.length;v++){
+     const alt=solve(task,i,v),tested=audit(task,alt)
+     if(!tested.errors.length||(!tested.errors.includes('manifest')&&(!boxes.length||alt.length<boxes.length))){boxes=alt;review=tested}
+   }
+   return {miner:names[i],boxes,...review,ms:+(performance.now()-start).toFixed(2)}
+ }
+ const source='https://doi.org/10.17632/y258s6d939.3'
+ function report(data){
+   const summary=names.map((name,i)=>({
+     name,pass:data.filter(d=>!d.results[i].errors.length).length,
+     supported:data.filter(d=>!d.results[i].errors.length&&!d.results[i].unsupported.length).length
+   }))
+   return {source,notes:'Real-World 3dBPP v3. Target COM is a distance metric. Support audited separately. Local elapsed time in ms.',summary,data}
+ }
+ return {names,manifest,audit,run,source,report}
+})()
+if(typeof module!=='undefined')module.exports=Benchmark
+
+
+</script><script>'use strict'
+let publicView=false,publicRows=[],inProgress=false,caseIndex=0,methodIndex=2,caseBox=0
+const sourceDOI=Benchmark.source
+const eligibleCase=r=>r.errors.length===0
+const fullySupported=r=>eligibleCase(r)&&!r.unsupported.length
+function goPublic(open){
+ publicView=open
+ evolution()
+}
+function exportBenchmark(){
+ saveData(Benchmark.report(publicRows),'3dBPP')
+}
+async function runPublic(){
+ if(inProgress)return
+ publicRows=[]
+ caseIndex=caseBox=0
+ inProgress=true
+ try{
+   for(const task of publicCases){
+     if(!inProgress)break
+     const results=Benchmark.names.map((_,i)=>Benchmark.run(task,i))
+     publicRows.push({task,results})
+     if(section===4&&publicView)publicScreen()
+     await new Promise(resolve=>setTimeout(resolve,25))
+   }
+ }finally{
+   inProgress=false
+   if(section===4&&publicView)publicScreen()
+ }
+}
+function pickCase(i,j){
+ caseIndex=i;methodIndex=j;caseBox=0;publicScreen()
+}
+function publicScreen(){
+ const n=publicRows.length,ok=publicRows.filter(v=>v.results.some(eligibleCase)).length
+ const ready=publicRows.filter(v=>v.results.some(fullySupported)).length
+ const count=publicCases.reduce((s,c)=>s+Benchmark.manifest(c).length,0)
+ const labels=[t('输入顺序','Input order'),t('体积降序','Volume first'),t('空间优先','Space first'),t('完整支撑','Full support')]
+ const title=t('公开装箱基准','Public benchmark')
+ $('desk').innerHTML=topbar('03 / REAL-WORLD 3DBPP · V3',title,`
+ <button onclick="goPublic(false)">← ${t('合成实验','Synthetic trials')}</button>
+ <button class="primary" id="benchmark" onclick="runPublic()" ${inProgress?'disabled':''}>${inProgress?n+' / 12':n?t('重新运行','Rerun'):t('运行公开基准','Run benchmark')}</button>
+ <button id="exportBench" onclick="exportBenchmark()" ${!n||inProgress?'disabled':''}>↓ JSON</button>`)
+ +`<section class="benchCards">${card(t('公开实例','Instances'),n+' / 12')}${card(t('输入总件数','Total items'),count)}${card(t('至少一解通过题目约束','At least one feasible'),n?ok+' / '+n:'—')}${card(t('同时满足完整支撑','Also fully supported'),n?ready+' / '+n:'—')}</section>
+ <div class="benchLayout"><section class="panel">
+ <div class="flex"><h3>${t('逐题对比','Results by case')}</h3><small class="push">${t('点击单元格查看方案','Select a cell to inspect')}</small></div>
+ <p class="key"><span>● ${t('通过且支撑完整','Pass + support')}</span><span>◐ ${t('通过但支撑不足','Pass, partial support')}</span><span>× ${t('未通过','Failed')}</span></p>
+ <div class="scroll"><table class="btable"><thead><tr><th>${t('题号','Case')}</th><th>${t('件数','Items')}</th><th>${t('箱限','Limit')}</th>
+ ${Benchmark.names.map((k,j)=>`<th>${k}<br><small>${labels[j]}</small></th>`).join('')}</tr></thead><tbody>
+ ${publicCases.map((task,i)=>`<tr><td>${task.name}</td><td>${Benchmark.manifest(task).length}</td><td>${task.max_bins}</td>${Benchmark.names.map((k,j)=>{
+   const r=publicRows[i]?.results[j]
+   return '<td>'+(r?`<button class="caseCell ${fullySupported(r)?'pass':eligibleCase(r)?'partial':'fail'} ${caseIndex===i&&methodIndex===j?'on':''}" onclick="pickCase(${i},${j})">${fullySupported(r)?'●':eligibleCase(r)?'◐':'×'}　${r.boxes.length||'—'}</button>`:'—')+'</td>'
+ }).join('')}</tr>`).join('')}</tbody>
+ <tfoot><tr><td colspan="3">${t('通过 / 已运行','Passed / run')}</td>${Benchmark.names.map((_,j)=>`<td>${publicRows.filter(v=>eligibleCase(v.results[j])).length} / ${n}</td>`).join('')}</tr></tfoot></table></div>
+ <p class="hint">${t('格内数字为用箱数，横线表示未找到完整解。各策略独立使用原始尺寸，不使用竞技场的运价或 5 cm 网格。','Cells show bin counts. A dash means no full solution. Native input units, no carrier rates or grid rounding.')}</p>
+ </section><aside class="panel" id="caseInfo"></aside></div>
+ <details><summary>${t('来源、约束和解读','Source, constraints and interpretation')}</summary>
+ <p>Eneko Osaba, Esther Villar & Sebastian V. Romero · Mendeley Data · <a href="${sourceDOI}" target="_blank" rel="noopener">10.17632/y258s6d939.3</a> · GPLv3</p>
+ <p>${t('数量取自 Input 下 12 个原始文件。验证每件商品、正交旋转、边界、无重叠、箱数、载重、互斥、同箱和指定上下关系。重心按每箱横向偏移距离展示，不设任意及格线。底面完整支撑是附加工程检查。','Counts follow the 12 input files. Tests cover IDs, rotations, bounds, overlaps, bin limits, weight, exclusions, affinity and vertical order. Horizontal center of mass error is a metric, not a threshold. Full support is an additional test.')}</p>
+ <p>${t('前三种策略分别按输入顺序、体积降序最低顶面、体积降序优先填低位空隙放置。SupportFit 另要求完整支撑，最多尝试 10 种排序组合。各策略优先处理重件和同箱组。结果仅反映本地可行性，不代表最优解、实单节约或可直接发货。','Three strategies use input order, lowest top or lowest free space. SupportFit tries up to ten orderings with full support. Heavy and affinity groups take priority. These are local feasibility results, not proven optima or shipping savings.')}</p></details>`
+ if(!n){
+   $('caseInfo').innerHTML=`<span class="tag">Mendeley Data · 2024</span><h2>Real-World 3dBPP</h2><p>${t('4 种策略 × 12 组公开实例。单次运行比较用箱数、重量约束、空间位置与底面支撑。','Four strategies on twelve public cases. Compare bin counts, weight, position and support.')}</p><button class="primary" onclick="runPublic()">▶ ${t('开始 48 项测试','Run 48 tests')}</button>`
+   return
+ }
+ const {task,results}=publicRows[caseIndex],r=results[methodIndex]
+ const reason={bins:t('箱数不合规','Bin limit'),manifest:t('清单未完成','Incomplete'),affinity:t('未满足同箱','Affinity'),position:t('位置错误','Position'),incompatible:t('互斥','Conflict'),weight:t('超重','Overweight'),bounds:t('越界','Bounds'),rotation:t('方向','Rotation'),collision:t('重叠','Overlap')}
+ $('caseInfo').innerHTML=`<div class="flex"><h3>${task.name}</h3><em class="push">${r.miner}</em></div>
+ <p>${eligibleCase(r)?t('题目约束通过','Feasible'):!r.boxes.length?t('未找到完整解','No complete solution'):r.errors.map(k=>reason[k]||k).join(' · ')} · ${r.ms.toFixed(1)} ms</p>
+ ${r.boxes.length?`<canvas id="caseCanvas"></canvas>
+ <div class="flex"><button class="mini" onclick="changeCaseBox(-1)">‹</button>BOX ${caseBox+1} / ${r.boxes.length}<button class="mini" onclick="changeCaseBox(1)">›</button><small class="push">${t('拖动旋转','Drag to rotate')}</small></div>`:''}
+ ${[[t('箱体规格','Bin'),task.size.join(' × ')],[t('整题利用率','Utilization'),r.boxes.length?pct(r.fill):'—'],[t('底面支撑不足','Missing support'),r.boxes.length?r.unsupported.length:'—'],[t('重量限制','Weight limit'),task.cap||'—'],[t('目标重心','Target center'),task.target.join(', ')||'—'],[t('各箱重心偏移','Center error'),r.offset.join(' / ')||'—']].map(([k,v])=>`<div class="bid">${k}<strong class="push">${v}</strong></div>`).join('')}
+ ${r.boxes.length?`<p class="hint">${t('红色表示底面未被完全支撑。','Red indicates incomplete support.')}</p>`:''}
+ <small class="digest">SHA-256 · ${task.sha256}</small>`
+ const canvas=$('caseCanvas')
+ if(canvas){
+   canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
+   canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){
+     benchAngle+=e.movementX*.012
+     benchLift=Math.max(.05,Math.min(1.53,benchLift+e.movementY*.01))
+     drawCase()
+   }}
+   drawCase()
+ }
+}
+let benchAngle=-.68,benchLift=.55
+function changeCaseBox(d){
+ const n=publicRows[caseIndex].results[methodIndex].boxes.length
+ caseBox=(caseBox+n+d)%n;publicScreen()
+}
+function drawCase(){
+ const c=$('caseCanvas')
+ if(!c)return
+ const {task,results}=publicRows[caseIndex],r=results[methodIndex]
+ drawBox(c,r.boxes[caseBox],null,{size:task.size,angle:benchAngle,lift:benchLift,unsupported:r.unsupported})
+}
+window.addEventListener('resize',drawCase)
+</script><script>const $=id=>document.getElementById(id),colors=['#9bd84f','#6399ff','#fba55b','#42ccbc','#b592fa']
+const presets=[[6,5,6,13,11],[7,5,8,8,8],[4,3,3,2,2],[1,1,1,1,1]]
+let en=false,scenario=0,counts=presets[0].slice(),fault='collision',result=Pack.run(counts),pick=0,page=0,angle=-.68,lift=.56,gap=false
+const t=(a,b)=>en?b:a,pct=x=>(100*x).toFixed(1)+'%',money=x=>'¥'+x
+function render(){
+ const {base,rows,items}=result,r=pick<0?base:rows[pick],delta=base.cost-r.cost
+ tabs()
+ document.body.dataset.layout=layout
+ const draft=Array.from(document.querySelectorAll('.line input'),el=>el.value)
+ hits=intersections(r.boxes[page])
+ if(!hits[pair])pair=0
+ if(r.bad.length){gap=false;cancelAnimationFrame(frame);spread=target=0}
+ const blocked=r.bad.length?'disabled':''
+ const split=layout===2
+ const errors={collision:t('商品重叠','Overlap'),list:t('遗漏商品','Missing item'),bounds:t('越界','Out of bounds'),mass:t('超重','Overweight'),support:t('缺少支撑','Unsupported')}
+ $('sim').textContent=t('● 本地模拟','● LOCAL SIM')
+ $('lang').textContent=en?'中文':'EN'
+ $('app').innerHTML=`
+ <nav><div><div class="tag">01　/　PROOF OF SAVINGS</div><h1>${t('装箱算法竞技场','Packing arena')}</h1></div>
+ <div class="layouts">${[t('工作台','Studio'),t('路演','Stage'),t('双屏对比','Compare')].map((name,i)=>`<button class="${layout===i?'on':''}" onclick="changeLayout(${i})">${name}</button>`).join('')}</div>
+ <select class="push" id="scenario">${[t('跨境混装','Mixed export'),t('数码配件','Accessories'),t('小批量','Small batch'),t('迷你订单','Mini order')].map((a,i)=>'<option '+(i===scenario?'selected':'')+'>'+a+'</option>').join('')}</select>
+ <button id="settings" onclick="$('setup').showModal()">${t('箱型与运价','Cartons & rates')}</button>
+ <button ${split?"hidden":""} onclick="choose(-1)" class="${pick<0?'on':''}">${t('查看基准','Baseline')}</button><button class="primary" onclick="startRound()">${t("开始竞赛","Race")}</button><button onclick="download()">↓ JSON</button></nav>
+ <section class="grid"><div class="panel"><h3>${t('订单清单','Manifest')}　<em>${items.length}</em></h3>
+ <small>${t('尺寸 cm　/　数量可修改','Size cm / edit quantities')}</small>
+ ${counts.map((n,i)=>`<div class="line"><span class="dot" style="background:${colors[i]}"></span>${'ABCDE'[i]} <small>${Pack.kinds[i].slice(0,3).map(d=>d+(policy.pad?5:0)).join('×')}</small><input class="push" type="number" min="1" max="20" id="q${i}" value="${draft[i]??n}" aria-label="SKU ${i+1}"></div>`).join('')}
+ <p>RT · ${policyLabel(policy)}<br>${t('载重上限','Payload limit')}　${Math.min(policy.multi?35:20,policy.cap)} kg</p>
+ <button class="go" id="run">${t('运行矿工竞赛','Run competition')}　→</button></div>
+ ${split?`<div class="panel view reference"><div class="flex"><strong>${t('原序基准','Baseline')}</strong><b class="push">${money(base.cost)}</b></div><canvas id="reference"></canvas><div class="flex"><small>${cartonInfo(base,basePage)}</small><button class="push mini" onclick="baseStep(-1)">‹</button>BOX ${basePage+1} / ${base.boxes.length}<button class="mini" onclick="baseStep(1)">›</button></div></div>`:''}
+ <div class="panel view"><div class="flex"><strong>${r.name}</strong><small>${r.bad.length?'× '+r.bad.map(errorName).join(' · '):'✓ '+t('验证通过','Verified')}</small><button class="push mini ${gap?'on':''}" ${blocked} onclick="pauseFilm();expand(0,true);gap=!gap;render()">${t('分层','Layers')}</button><button class="mini" onclick="cadReset();gap=false;expand(0,true);render()">↺</button></div>
+ ${cadPanel()}${warning()}<div id="info" hidden></div><canvas id="scene"></canvas>
+ <div class="flex"><button class="mini ${target?'on':''}" id="explode" ${blocked} onclick="pauseFilm();gap=false;this.closest('.view').querySelector('.push.mini').classList.remove('on');expand(target?0:0.75)">${target?t('收拢','Assemble'):t('爆炸视图','Explode')}</button>
+ <input aria-label="${t('爆炸距离','Spread')}" type="range" id="spread" min="0" max="100" value="${Math.round(spread*100)}" ${blocked} oninput="pauseFilm();gap=false;this.closest('.view').querySelector('.push.mini').classList.remove('on');expand(+this.value/100,true)">
+ <small id="amount">${Math.round(spread*100)}%</small><button class="push mini" onclick="step(-1)">‹</button>BOX　${page+1} / ${r.boxes.length}<button class="mini" onclick="step(1)">›</button></div><small class="caption">${cartonInfo(r,page)}　·　${r.bad.length?t('异常定位保留原坐标','Fault view uses original positions'):t('拖动旋转','Drag to orbit')}</small>${toolsFor(r)}</div>
+ <div class="panel last"><h3>${t('矿工排名','Miner ranking')} <small> / ${t('模拟权重','Sim. weights')}</small></h3>
+ <div class="hint">${t('平方竞争 · 等价方案合并计分','Squared savings · grouped plans')}</div>
+ ${rows.map((v,i)=>`<button class="rank ${i===pick?'on':''}" onclick="choose(${i})"><div class="flex">0${i+1}　${v.name}<strong class="push ${v.bad.length?'red':''}">${v.bad.length?t('无效','Invalid'):money(v.cost)}</strong></div><div class="bar"><div style="width:${pct(v.share)}"></div></div><small>${v.boxes.length} ${t('箱','boxes')}　·　${pct(v.share)}　${v.group||''}</small></button>`).join('')}
+ <p style="margin:10px 0 6px">Probe / ${t('注入异常','Inject fault')}</p>
+ <select id="fault">${Object.keys(errors).slice(0,4).map(k=>`<option value="${k}" ${k===fault?'selected':''}>${errors[k]}</option>`).join('')}</select> <button id="inspect" onclick="choose(result.rows.length-1)">${t('定位异常','Inspect')}</button>
+ <div class="red" style="margin-top:10px">× ${rows.at(-1).bad.map(errorName).join(' · ')}</div></div></section>
+ <section class="metrics">${[[t('基准总成本','Baseline cost'),money(base.cost)],[t('所选方案','Selected cost'),money(r.cost)],[t('相对基准节约','Savings vs baseline'),money(delta)+' / '+pct(delta/base.cost)],[t('整单空间利用率','Total volume used'),pct(r.fill)]].map(([label,n],i)=>`<div class="panel"><small>${label}</small><div class="num" style="color:${i===2?'var(--g)':'inherit'}">${i&&r.bad.length?'—':n}</div></div>`).join('')}</section>
+ <details><summary>${t('查看验证规则与模拟费率','Validation and simulated rates')}</summary>
+ ${t('运费及约束见「箱型与运价」。仅允许水平旋转，要求底面完全支撑。基准按原顺序装箱且不旋转。FirstFit 和 BestFit 按体积降序，EvoPack 从 BestFit 出发做 160 轮顺序变异。权重按当前规则归一化，无效方案为零。没有改善时不分配。数量修改后点击运行，导出内容为上次运行结果。','See Cartons & rates for assumptions. Full support and horizontal rotations only. Baseline uses input order without rotation. FirstFit and BestFit sort by volume. EvoPack tests 160 mutations. Weights follow the selected rule, zero for invalid entries. Run after editing. JSON reflects the latest run.')}
+ </details>${setupPanel()}`
+ $('formSetup').onsubmit=e=>{e.preventDefault();applyPolicy()}
+ setTheme(theme)
+
+ $('fault').options[3].disabled=items.reduce((s,p)=>s+p.g,0)<=20000
+ $('scenario').onchange=e=>{scenario=e.target.selectedIndex;counts=presets[scenario].slice();document.querySelectorAll('.line input').forEach((el,i)=>el.value=counts[i]);run(0)}
+ $('fault').onchange=e=>{fault=e.target.value;run(result.rows.length-1)}
+ $('run').onclick=startRound
+ for(const c of document.querySelectorAll('#app canvas'))pointer(c)
+ draw()
+}
+function run(i){award=basePage=0;if(fault==='mass'&&Pack.order(counts).reduce((s,p)=>s+p.g,0)<=20000)fault='collision';result=Pack.run(counts,fault,copies,policy);choose(i)}
+function choose(i){clearView();pick=i;pair=0;isolatePair=true;page=0;if(i===result.rows.length-1&&fault!=='mass')page=result.rows[i].boxes.findIndex(b=>b.length>1);if(page<0)page=0;render()}
+function step(d){clearView();const n=(pick<0?result.base:result.rows[pick]).boxes.length;page=(page+n+d)%n;pair=0;render()}
+function download(){const a=document.createElement('a');a.download='packmind.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function baseStep(d){basePage=(basePage+result.base.boxes.length+d)%result.base.boxes.length;render()}
+function draw(){
+ if(section!==0)return
+ if($('reference'))drawBox($('reference'),result.base.boxes[basePage],null)
+ drawBox($('scene'),visibleBox(),hits[pair]);detail()
+}
+function windowView(){return {angle,lift,spread,gap}}
+function drawBox(c,source,hit,preview=null){
+ const angle=preview?.angle??windowView().angle,lift=preview?.lift??windowView().lift
+ const spread=preview?0:windowView().spread,gap=preview?false:windowView().gap
+ const w=c.clientWidth,h=c.clientHeight
+ c.width=w*2;c.height=h*2
+ c.targets=[]
+ const inspect=c.id==='scene'&&!activePlan().bad.length
+ let painting=null
+ const plan=c.id==='reference'?result.base:activePlan()
+ const [L,W,H]=preview?.size||Market.spec(plan.boxes[c.id==='reference'?basePage:page])
+ const zoom=hit&&isolatePair
+ const ctx=c.getContext('2d'),s=(preview?1:cad.scale)*Math.min(w,h)/Math.hypot(L,W,H*(gap?1.7:1))*.93/(1+spread*1.14)*(zoom?1.13:1),a=Math.cos(angle),b=Math.sin(angle)
+ ctx.scale(2,2);ctx.translate(w/2,h/2)
+ function point(x,y,z){x-=zoom?(Math.min(hit.p.x,hit.q.x)+Math.max(hit.p.x+hit.p.w,hit.q.x+hit.q.w))/2:L/2;y-=zoom?(Math.min(hit.p.y,hit.q.y)+Math.max(hit.p.y+hit.p.d,hit.q.y+hit.q.d))/2:W/2;return [s*(a*x-b*y),s*((b*x+a*y)*Math.sin(lift)-(z-(zoom?hit.z+hit.h/2:gap?H*.75:H/2))*Math.cos(lift))]}
+ function poly(P,fill,alpha=0){
+   const path=new Path2D()
+   P.forEach(p=>path.lineTo(...point(...p)))
+   path.closePath()
+   if(inspect&&painting&&painting.id.startsWith(filterSku))c.targets.push({id:painting.id,path})
+   ctx.beginPath();P.forEach(p=>ctx.lineTo(...point(...p)));ctx.closePath()
+   if(fill&&(!painting||preview||!cad.wire)){ctx.fillStyle=fill;ctx.fill();ctx.fillStyle='rgba(0,12,35,'+alpha+')';ctx.fill()}
+   ctx.strokeStyle=fill?(painting&&!preview&&cad.wire?'#174887':'#ffffffbd'):'#54759499';ctx.lineWidth=fill?1.35:1;ctx.stroke()
+ }
+ function cube(x,y,z,X,Y,Z,color){
+   const u=b>0?X:x,v=a>0?Y:y
+   poly([[u,y,z],[u,Y,z],[u,Y,Z],[u,y,Z]],color,.32)
+   poly([[x,v,z],[X,v,z],[X,v,Z],[x,v,Z]],color,.16)
+   poly([[x,y,Z],[X,y,Z],[X,Y,Z],[x,Y,Z]],color)
+ }
+ if(!zoom)poly([[0,0,0],[L,0,0],[L,W,0],[0,W,0]])
+ // Move each rigid parcel along its own vector from the carton center.
+ const box=source.map(p=>({...p,x:p.x+spread*1.3*(p.x+p.w/2-L/2),y:p.y+spread*1.3*(p.y+p.d/2-W/2),z:p.z+spread*1.48*(p.z+p.h/2-H/2)}))
+ if(spread){
+   ctx.save();ctx.setLineDash([3,5]);ctx.strokeStyle='#70879aaa'
+   box.forEach((p,i)=>{
+     const q=source[i]
+     ctx.beginPath()
+     for(const v of [q,p])ctx.lineTo(...point(v.x+v.w/2,v.y+v.d/2,v.z+v.h/2))
+     ctx.stroke()
+   })
+   ctx.restore()
+ }
+ // Draw in depth order using the separating axes of the partitioned cuboids.
+ const left=new Set(box)
+ function paint(p){
+   if(!left.delete(p))return
+   for(const q of left){
+     if(!(q.z>=p.z+p.h||(a>0?q.y>=p.y+p.d:q.y+q.d<=p.y)||(b>0?q.x>=p.x+p.w:q.x+q.w<=p.x)))paint(q)
+   }
+   const z=p.z*(gap?1.65:1)
+   painting=p
+   const lit=inspect&&[hover,selected].includes(p.id)
+   ctx.save()
+   if(inspect&&!lit)ctx.globalAlpha=p.id.startsWith(filterSku)?(selected?.16:1):.055
+   if(!preview&&!lit&&!hit)ctx.globalAlpha*=cad.opacity
+   cube(p.x,p.y,z,p.x+p.w,p.y+p.d,z+p.h,preview?.unsupported.includes(p.id)?'#ee5656':colors[p.k%colors.length])
+   if(inspect&&(lit||numbers)&&p.id.startsWith(filterSku)){
+     const [x,y]=point(p.x+p.w/2,p.y+p.d/2,z+p.h)
+     ctx.fillStyle=lit?'#092340':'#132b49bd'
+     ctx.fillRect(x-15,y-9,30,18)
+     ctx.font='bold 11px Arial';ctx.fillStyle='#fff';ctx.textAlign='center'
+     ctx.fillText(p.id,x,y+4)
+   }
+   ctx.restore()
+   painting=null
+ }
+ if(!zoom){
+   ctx.globalAlpha=hit?.23:1
+   for(const p of box)paint(p)
+   ctx.globalAlpha=1
+   if(!gap&&!spread)cube(0,0,0,L,W,H)
+ }
+ if(!hit&&!preview)cadOverlay(ctx,point,w,h,L,W,H)
+ if(hit){
+   const {p,q,x,y,z,w:dx,d,h:dz}=hit
+   function solid(v,col){cube(v.x,v.y,v.z,v.x+v.w,v.y+v.d,v.z+v.h,col)}
+   ctx.globalAlpha=.64
+   solid(p,'#3b89ff');solid(q,'#ffc13d')
+   ctx.globalAlpha=1
+   solid(hit,'#ff173f')
+   function label(v,name,color,tx,ty){
+     const [u,vv]=point(v.x+v.w/2,v.y+v.d/2,v.z+v.h)
+     ctx.strokeStyle=color;ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(u,vv);ctx.lineTo(tx,ty);ctx.stroke()
+     ctx.fillStyle=color;ctx.beginPath();ctx.arc(u,vv,4,0,7);ctx.fill()
+     ctx.font='bold 14px Arial';ctx.textAlign='center';ctx.textBaseline='middle'
+     const l=ctx.measureText(name).width+22
+     ctx.beginPath();ctx.roundRect(tx-l/2,ty-14,l,28,7);ctx.fill()
+     ctx.fillStyle='white';ctx.fillText(name,tx,ty)
+   }
+   label(p.x<x?{...p,w:x-p.x}:p,p.id,'#1453b5',-w*.32,-h*.37)
+   label(q.x+q.w>x+dx?{...q,x:x+dx,w:q.x+q.w-x-dx}:q,q.id,'#9d5300',w*.32,-h*.37)
+   label(hit,t('重叠 ','Overlap ')+dx*d*dz+' cm³','#bb0028',0,h*.39)
+ }
+}
+$('lang').onclick=()=>{en=!en;render();if(section)showPage(section)}
+window.onresize=draw
+render()
+
+
+
+</script></html>
